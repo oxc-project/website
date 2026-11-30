@@ -40,6 +40,7 @@ const foo = [].concat(...array);
 const foo = [].concat.apply([], array);
 const foo = Array.prototype.concat.apply([], array);
 const foo = Array.prototype.concat.call([], ...array);
+const foo = _.flatten(array);
 ```
 
 Examples of **correct** code for this rule:

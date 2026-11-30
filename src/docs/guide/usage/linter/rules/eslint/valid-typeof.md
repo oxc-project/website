@@ -5,7 +5,7 @@ category: "Correctness"
 version: "0.0.3"
 default: true
 type_aware: false
-fix: "conditional_fix"
+fix: "conditional_suggestion"
 upstream: "https://eslint.org/docs/latest/rules/valid-typeof"
 ---
 

@@ -5,7 +5,7 @@ category: "Style"
 version: "0.0.20"
 default: false
 type_aware: false
-fix: "fixable_suggestion"
+fix: "conditional_suggestion"
 upstream: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-modern-dom-apis.md"
 ---
 
@@ -26,6 +26,7 @@ Enforces the use of:
 - `referenceNode.before(newNode)` over `parentNode.insertBefore(newNode, referenceNode)`
 - `referenceNode.before('text')` over `referenceNode.insertAdjacentText('beforebegin', 'text')`
 - `referenceNode.before(newNode)` over `referenceNode.insertAdjacentElement('beforebegin', newNode)`
+- `parentNode.replaceChildren()` over `while (parentNode.firstChild) { parentNode.firstChild.remove(); }`
 
 ### Why is this bad?
 
@@ -34,19 +35,26 @@ There are some advantages of using the newer DOM APIs, like:
 - Traversing to the parent node is not necessary.
 - Appending multiple nodes at once.
 - Both `DOMString` and DOM node objects can be manipulated.
+- Clearing all children with `replaceChildren()` is clearer and avoids removing nodes in a loop.
 
 ### Examples
 
 Examples of **incorrect** code for this rule:
 
 ```javascript
-oldChildNode.replaceWith(newChildNode);
+parentNode.replaceChild(newChildNode, oldChildNode);
+
+while (node.firstChild) {
+  node.firstChild.remove();
+}
 ```
 
 Examples of **correct** code for this rule:
 
 ```javascript
-parentNode.replaceChild(newChildNode, oldChildNode);
+oldChildNode.replaceWith(newChildNode);
+
+node.replaceChildren();
 ```
 
 ## How to use

@@ -2,7 +2,7 @@
 title: "typescript/no-unsafe-class-instance-assignment | Oxlint"
 rule: "typescript/no-unsafe-class-instance-assignment"
 category: "Suspicious"
-version: "next"
+version: "1.95.0"
 default: false
 type_aware: true
 fix: "none"
@@ -59,7 +59,7 @@ const session: Session = new Session("guest");
 
 ## Version
 
-This rule was added in vnext.
+This rule was added in v1.95.0.
 
 ## References
 

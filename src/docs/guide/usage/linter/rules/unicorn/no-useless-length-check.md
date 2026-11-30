@@ -5,7 +5,7 @@ category: "Correctness"
 version: "0.0.19"
 default: true
 type_aware: false
-fix: "pending"
+fix: "conditional_fix"
 upstream: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-length-check.md"
 ---
 
@@ -20,12 +20,13 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ### What it does
 
-It checks for an unnecessary array length check in a logical expression.
+It checks for an unnecessary array length check in a logical expression or before a `for...of` loop.
 
 The cases are:
 
-- `array.length === 0 || array.every(Boolean)` (`array.every` returns `true` if array is has elements)
+- `array.length === 0 || array.every(Boolean)` (`array.every` returns `true` if array is empty)
 - `array.length > 0 && array.some(Boolean)` (`array.some` returns `false` if array is empty)
+- `if (array.length > 0) { for (const x of array) {} }` (`for...of` skips empty arrays)
 
 ### Why is this bad?
 
@@ -39,6 +40,11 @@ Examples of **incorrect** code for this rule:
 if (array.length === 0 || array.every(Boolean)) {
   // do something!
 }
+if (array.length > 0) {
+  for (const x of array) {
+    use(x);
+  }
+}
 ```
 
 Examples of **correct** code for this rule:
@@ -46,6 +52,9 @@ Examples of **correct** code for this rule:
 ```javascript
 if (array.every(Boolean)) {
   // do something!
+}
+for (const x of array) {
+  use(x);
 }
 ```
 
