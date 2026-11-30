@@ -31,6 +31,10 @@ have been introduced in ES modules.
 `import.meta.dirname` is equivalent to `path.dirname(import.meta.filename)`.
 This rule replaces legacy patterns with `import.meta.dirname` and `import.meta.filename`.
 
+`fileURLToPath(new URL('.', import.meta.url))` and the equivalent `'./'` form are
+allowed because they return a path with a trailing separator, unlike
+`import.meta.dirname`.
+
 ### Examples
 
 Examples of **incorrect** code for this rule:
@@ -42,7 +46,6 @@ import { fileURLToPath } from "url";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const dirname = path.dirname(import.meta.filename);
-const dirname = fileURLToPath(new URL(".", import.meta.url));
 ```
 
 Examples of **correct** code for this rule:

@@ -40,7 +40,7 @@ Examples of **incorrect** code for this rule:
 ```js
 /\1(a)/; // backreference appears before group
 /(a|\1b)/; // group and reference are in different alternatives
-/(?<=\1(a))b/; // backreference used before group in lookbehind
+/(?<=(a)\1)b/; // backreference used after group in lookbehind
 /\1(?!(a))/; // group is inside negative lookahead
 /(a\1)/; // backreference is inside its own group
 ```

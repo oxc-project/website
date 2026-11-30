@@ -37,6 +37,7 @@ Examples of **incorrect** code for this rule:
 ```js
 const thing = 123;
 afterAll(() => {});
+describe("foo", () => {});
 ```
 
 Examples of **correct** code for this rule:
@@ -45,6 +46,8 @@ Examples of **correct** code for this rule:
 const thing = 123;
 
 afterAll(() => {});
+
+describe("foo", () => {});
 ```
 
 ## How to use

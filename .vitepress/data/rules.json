@@ -379,7 +379,7 @@
     "category": "pedantic",
     "version": "0.0.3",
     "type_aware": false,
-    "fix": "fixable_fix",
+    "fix": "conditional_safe_fix_or_suggestion",
     "default": false,
     "recommended": false,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-array-constructor.html"
@@ -819,7 +819,7 @@
     "category": "style",
     "version": "1.33.0",
     "type_aware": false,
-    "fix": "fixable_fix",
+    "fix": "conditional_safe_fix_or_suggestion",
     "default": false,
     "recommended": false,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-implicit-coercion.html"
@@ -2029,7 +2029,7 @@
     "category": "correctness",
     "version": "0.0.3",
     "type_aware": false,
-    "fix": "conditional_fix",
+    "fix": "conditional_suggestion",
     "default": true,
     "recommended": true,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/valid-typeof.html"
@@ -2740,6 +2740,72 @@
   },
   {
     "scope": "jest",
+    "value": "padding-around-after-each-blocks",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/jest/padding-around-after-each-blocks.html"
+  },
+  {
+    "scope": "jest",
+    "value": "padding-around-all",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/jest/padding-around-all.html"
+  },
+  {
+    "scope": "jest",
+    "value": "padding-around-before-all-blocks",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/jest/padding-around-before-all-blocks.html"
+  },
+  {
+    "scope": "jest",
+    "value": "padding-around-before-each-blocks",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/jest/padding-around-before-each-blocks.html"
+  },
+  {
+    "scope": "jest",
+    "value": "padding-around-describe-blocks",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/jest/padding-around-describe-blocks.html"
+  },
+  {
+    "scope": "jest",
+    "value": "padding-around-expect-groups",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/jest/padding-around-expect-groups.html"
+  },
+  {
+    "scope": "jest",
     "value": "padding-around-test-blocks",
     "category": "style",
     "version": "1.13.0",
@@ -3276,6 +3342,17 @@
     "default": false,
     "recommended": false,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/require-returns-type.html"
+  },
+  {
+    "scope": "jsdoc",
+    "value": "require-template-description",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "none",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/jsdoc/require-template-description.html"
   },
   {
     "scope": "jsdoc",
@@ -5626,7 +5703,7 @@
     "category": "style",
     "version": "0.4.2",
     "type_aware": false,
-    "fix": "conditional_fix",
+    "fix": "conditional_safe_fix_or_suggestion",
     "default": false,
     "recommended": false,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/consistent-indexed-object-style.html"
@@ -5910,7 +5987,7 @@
     "scope": "typescript",
     "value": "no-generated-empty-object-type",
     "category": "suspicious",
-    "version": "next",
+    "version": "1.86.0",
     "type_aware": true,
     "fix": "none",
     "default": false,
@@ -6251,7 +6328,7 @@
     "scope": "typescript",
     "value": "no-unsafe-class-instance-assignment",
     "category": "suspicious",
-    "version": "next",
+    "version": "1.95.0",
     "type_aware": true,
     "fix": "none",
     "default": false,
@@ -6273,7 +6350,7 @@
     "scope": "typescript",
     "value": "no-unsafe-enum-assignment",
     "category": "suspicious",
-    "version": "next",
+    "version": "1.90.0",
     "type_aware": true,
     "fix": "none",
     "default": false,
@@ -6429,7 +6506,7 @@
     "category": "correctness",
     "version": "0.0.8",
     "type_aware": false,
-    "fix": "conditional_fix",
+    "fix": "conditional_safe_fix_or_suggestion",
     "default": true,
     "recommended": true,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-as-const.html"
@@ -7089,7 +7166,7 @@
     "category": "correctness",
     "version": "0.2.18",
     "type_aware": false,
-    "fix": "fixable_suggestion",
+    "fix": "conditional_suggestion",
     "default": true,
     "recommended": true,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-await-in-promise-methods.html"
@@ -7496,7 +7573,7 @@
     "category": "correctness",
     "version": "0.0.19",
     "type_aware": false,
-    "fix": "pending",
+    "fix": "conditional_fix",
     "default": true,
     "recommended": true,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-useless-length-check.html"
@@ -7881,7 +7958,7 @@
     "category": "style",
     "version": "0.0.20",
     "type_aware": false,
-    "fix": "fixable_suggestion",
+    "fix": "conditional_suggestion",
     "default": false,
     "recommended": true,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-modern-dom-apis.html"
@@ -7991,7 +8068,7 @@
     "category": "pedantic",
     "version": "0.0.21",
     "type_aware": false,
-    "fix": "fixable_fix",
+    "fix": "conditional_fix",
     "default": false,
     "recommended": true,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-prototype-methods.html"
@@ -8622,6 +8699,72 @@
     "default": false,
     "recommended": false,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-after-all-blocks.html"
+  },
+  {
+    "scope": "vitest",
+    "value": "padding-around-after-each-blocks",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-after-each-blocks.html"
+  },
+  {
+    "scope": "vitest",
+    "value": "padding-around-all",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-all.html"
+  },
+  {
+    "scope": "vitest",
+    "value": "padding-around-before-all-blocks",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-before-all-blocks.html"
+  },
+  {
+    "scope": "vitest",
+    "value": "padding-around-before-each-blocks",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-before-each-blocks.html"
+  },
+  {
+    "scope": "vitest",
+    "value": "padding-around-describe-blocks",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-describe-blocks.html"
+  },
+  {
+    "scope": "vitest",
+    "value": "padding-around-expect-groups",
+    "category": "style",
+    "version": "next",
+    "type_aware": false,
+    "fix": "fixable_fix",
+    "default": false,
+    "recommended": false,
+    "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-expect-groups.html"
   },
   {
     "scope": "vitest",

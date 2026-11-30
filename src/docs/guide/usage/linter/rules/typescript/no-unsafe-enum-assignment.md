@@ -2,7 +2,7 @@
 title: "typescript/no-unsafe-enum-assignment | Oxlint"
 rule: "typescript/no-unsafe-enum-assignment"
 category: "Suspicious"
-version: "next"
+version: "1.90.0"
 default: false
 type_aware: true
 fix: "none"
@@ -73,7 +73,7 @@ function getFruit(): Fruit {
 
 ## Version
 
-This rule was added in vnext.
+This rule was added in v1.90.0.
 
 ## References
 

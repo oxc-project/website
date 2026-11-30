@@ -5,7 +5,7 @@ category: "Correctness"
 version: "0.0.8"
 default: true
 type_aware: false
-fix: "conditional_fix"
+fix: "conditional_safe_fix_or_suggestion"
 upstream: "https://typescript-eslint.io/rules/prefer-as-const/"
 ---
 
