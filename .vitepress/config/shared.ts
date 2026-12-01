@@ -5,6 +5,7 @@ import type { DefaultTheme, MarkdownEnv, UserConfig } from "vitepress";
 import { groupIconMdPlugin, groupIconVitePlugin } from "vitepress-plugin-group-icons";
 import { ruleHowToUseMdPlugin } from "../plugins/ruleHowToUse";
 import { ruleReferencesMdPlugin } from "../plugins/ruleReferences";
+import { rulesLlmTablePlugin } from "../plugins/rulesLlmTable";
 import llmstxt from "vitepress-plugin-llms";
 import { enConfig } from "./en";
 import BLOG_SIDEBAR from "../sidebar.blog.json" with { type: "json" };
@@ -223,6 +224,7 @@ export const sharedConfig = {
     },
     plugins: [
       groupIconVitePlugin(),
+      rulesLlmTablePlugin(),
       llmstxt({
         // Sidebar lives in the locale config, which the plugin does not read
         sidebar: enConfig.root.themeConfig?.sidebar as DefaultTheme.Sidebar,

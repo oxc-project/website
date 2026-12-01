@@ -1,5 +1,6 @@
 ---
 title: "Writing JS Plugins | Oxlint"
+description: Write custom Oxlint rules with the ESLint-compatible API or the faster alternative API.
 outline: deep
 ---
 

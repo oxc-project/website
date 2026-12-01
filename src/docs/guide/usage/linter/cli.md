@@ -1,5 +1,6 @@
 ---
 title: "Command-line Interface | Oxlint"
+description: All Oxlint command-line flags and options.
 editLink: false
 ---
 

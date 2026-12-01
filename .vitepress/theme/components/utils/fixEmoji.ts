@@ -26,4 +26,6 @@ const fixEmoji = (fix: string) => {
   }
 };
 
+export const hasFix = (fix: string) => fix !== "none" && fix !== "pending";
+
 export default fixEmoji;

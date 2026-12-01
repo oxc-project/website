@@ -1,5 +1,6 @@
 ---
 title: "Config file reference | Oxlint"
+description: All Oxlint configuration file options.
 editLink: false
 ---
 
