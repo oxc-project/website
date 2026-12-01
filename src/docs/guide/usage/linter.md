@@ -1,5 +1,6 @@
 ---
 title: Oxlint
+description: A high-performance linter for JavaScript and TypeScript, with ESLint-compatible rules and plugins, type-aware linting, and fast CI runs.
 outline: deep
 badges:
   - src: https://img.shields.io/npm/dw/oxlint

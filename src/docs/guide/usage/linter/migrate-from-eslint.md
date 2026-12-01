@@ -1,5 +1,6 @@
 ---
 title: "Migrate from ESLint | Oxlint"
+description: Migrate from ESLint to Oxlint, from flat or legacy configs, or run both together.
 ---
 
 # Migrate from ESLint

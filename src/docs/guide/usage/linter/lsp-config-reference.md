@@ -1,5 +1,6 @@
 ---
 title: "LSP Options | Oxlint"
+description: Options for the Oxlint language server used by editor integrations.
 editLink: false
 ---
 

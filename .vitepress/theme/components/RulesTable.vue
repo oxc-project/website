@@ -2,7 +2,7 @@
 import { computed, ref, watch } from "vue";
 // Import the generated rules data
 import rules from "@data/rules.json" with { type: "json" };
-import fixEmoji from "./utils/fixEmoji";
+import fixEmoji, { hasFix } from "./utils/fixEmoji";
 
 // Compare two semver versions like "0.1.3" and "1.23.5"
 const compareVersions = (a: string, b: string) => {
@@ -136,9 +136,6 @@ watch(
 );
 
 // Helpers
-const hasFix = (fix: string) => {
-  return !(fix === "none" || fix === "pending");
-};
 
 const fixTitle = (fix: string) => {
   switch (fix) {
