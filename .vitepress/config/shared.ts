@@ -3,8 +3,7 @@ import { fileURLToPath } from "node:url";
 import { HeadConfig } from "vitepress";
 import type { DefaultTheme, MarkdownEnv, UserConfig } from "vitepress";
 import { groupIconMdPlugin, groupIconVitePlugin } from "vitepress-plugin-group-icons";
-import { ruleHowToUseMdPlugin } from "../plugins/ruleHowToUse";
-import { ruleReferencesMdPlugin } from "../plugins/ruleReferences";
+import { rulePagePlugin } from "../plugins/rulePage";
 import { rulesLlmTablePlugin } from "../plugins/rulesLlmTable";
 import llmstxt from "vitepress-plugin-llms";
 import { enConfig } from "./en";
@@ -209,8 +208,6 @@ export const sharedConfig = {
   },
   markdown: {
     config(md) {
-      md.use(ruleHowToUseMdPlugin);
-      md.use(ruleReferencesMdPlugin);
       md.use(groupIconMdPlugin);
     },
   },
@@ -225,6 +222,7 @@ export const sharedConfig = {
     plugins: [
       groupIconVitePlugin(),
       rulesLlmTablePlugin(),
+      rulePagePlugin(),
       llmstxt({
         // Sidebar lives in the locale config, which the plugin does not read
         sidebar: enConfig.root.themeConfig?.sidebar as DefaultTheme.Sidebar,
