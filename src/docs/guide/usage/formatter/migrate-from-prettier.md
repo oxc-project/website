@@ -1,5 +1,6 @@
 ---
 title: "Migrate from Prettier | Oxfmt"
+description: Switch from Prettier to Oxfmt, including config migration and known output differences.
 ---
 
 # Migrate from Prettier

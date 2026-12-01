@@ -1,5 +1,6 @@
 ---
 title: "Language support | Oxfmt"
+description: Languages and file types Oxfmt formats, either natively in Rust or through a bundled Prettier.
 ---
 
 # Language support

@@ -1,5 +1,6 @@
 ---
 title: "Inline ignore comments | Oxfmt"
+description: Skip formatting specific code with oxfmt-ignore comments in JS/TS, CSS, HTML, YAML, and more.
 ---
 
 # Inline ignore comments

@@ -1,5 +1,6 @@
 ---
 title: "Beyond Prettier | Oxfmt"
+description: Features Oxfmt has that Prettier lacks or needs plugins for, such as built-in sorting and native TOML support.
 ---
 
 # Beyond Prettier

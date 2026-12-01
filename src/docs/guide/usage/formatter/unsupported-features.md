@@ -1,5 +1,6 @@
 ---
 title: "Unsupported features | Oxfmt"
+description: Prettier features and options Oxfmt does not support yet, such as Prettier plugins.
 ---
 
 # Unsupported features

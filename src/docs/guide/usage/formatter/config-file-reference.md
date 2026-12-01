@@ -1,5 +1,6 @@
 ---
 title: "Configuration file reference | Oxfmt"
+description: All Oxfmt configuration options, with types, defaults, and target languages.
 editLink: false
 ---
 
