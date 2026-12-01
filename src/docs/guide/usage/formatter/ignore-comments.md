@@ -42,13 +42,11 @@ const a    = 42; // oxfmt-ignore
 
 Other [native](./language-support#native) languages also support `oxfmt-ignore` in their own comment syntax:
 
-- `<!-- oxfmt-ignore -->` for HTML, Vue, and Markdown
+- `<!-- oxfmt-ignore -->` for HTML, Vue, Angular, and Markdown
 - `/* oxfmt-ignore */` for CSS, SCSS, and Less
-- `# oxfmt-ignore` for YAML and GraphQL
+- `# oxfmt-ignore` for YAML, GraphQL, and TOML
 
 For the rest of Svelte and Astro files (e.g., markup, `<style>`) and other [Prettier-backed](./language-support#prettier-backed) files, use `prettier-ignore` comment. See also Prettier's [ignore documentation](https://prettier.io/docs/ignore).
-
-Currently, TOML files do not support ignore comments.
 
 ## Prettier compatibility
 
