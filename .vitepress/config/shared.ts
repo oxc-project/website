@@ -1,11 +1,12 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { HeadConfig } from "vitepress";
-import type { MarkdownEnv, UserConfig } from "vitepress";
+import type { DefaultTheme, MarkdownEnv, UserConfig } from "vitepress";
 import { groupIconMdPlugin, groupIconVitePlugin } from "vitepress-plugin-group-icons";
 import { ruleHowToUseMdPlugin } from "../plugins/ruleHowToUse";
 import { ruleReferencesMdPlugin } from "../plugins/ruleReferences";
 import llmstxt from "vitepress-plugin-llms";
+import { enConfig } from "./en";
 import BLOG_SIDEBAR from "../sidebar.blog.json" with { type: "json" };
 
 type AsyncMarkdownRenderer = {
@@ -220,7 +221,21 @@ export const sharedConfig = {
     optimizeDeps: {
       exclude: ["@docsearch/css"],
     },
-    plugins: [groupIconVitePlugin(), llmstxt()],
+    plugins: [
+      groupIconVitePlugin(),
+      llmstxt({
+        // Sidebar lives in the locale config, which the plugin does not read
+        sidebar: enConfig.root.themeConfig?.sidebar as DefaultTheme.Sidebar,
+        description: enConfig.root.description,
+        details:
+          "Each Oxlint rule is documented at `/docs/guide/usage/linter/rules/{plugin}/{rule}.md`, e.g. `/docs/guide/usage/linter/rules/eslint/no-debugger.md` for `eslint/no-debugger`. In `{plugin}`, `-` becomes `_` (e.g. `jsx_a11y`).",
+        ignoreFilesPerOutput: {
+          // Rule pages are reachable by the URL pattern in `details`,
+          // and `generated-*.md` are only partials included by other pages
+          llmsTxt: ["docs/guide/usage/linter/rules/**", "**/generated-*.md"],
+        },
+      }),
+    ],
     resolve: {
       alias: [
         {

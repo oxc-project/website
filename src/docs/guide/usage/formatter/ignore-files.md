@@ -1,5 +1,6 @@
 ---
 title: "Ignore files | Oxfmt"
+description: Exclude files from formatting with ignorePatterns, .gitignore, and .prettierignore.
 ---
 
 # Ignore files

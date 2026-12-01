@@ -1,5 +1,6 @@
 ---
 title: "Embedded Formatting | Oxfmt"
+description: Format CSS, GraphQL, HTML, and other code embedded in JS/TS template literals and Markdown code blocks.
 ---
 
 # Embedded Formatting
