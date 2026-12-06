@@ -239,7 +239,7 @@ eslint/no-caller                                                 0.253      0.1%
 
 ## TypeScript compatibility
 
-`tsgolint` uses the Go implementation of TypeScript 7.0. `tsrs` is a Rust port based on TypeScript 7.1. You do not need to install TypeScript separately to use either backend.
+`tsgolint` uses the Go implementation of TypeScript 7.0. [`tsrs`](/docs/guide/usage/typechecker) is a Rust port based on TypeScript 7.1. You do not need to install TypeScript separately to use either backend.
 
 Both backends follow TypeScript 7's configuration rules:
 
