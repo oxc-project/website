@@ -6,10 +6,11 @@ title: Getting Started
 
 [What is Oxc?](/docs/guide/what-is-oxc)
 
-## Lint or format a codebase
+## Lint, format, or type-check a codebase
 
 - Lint: [Oxlint](/docs/guide/usage/linter)
 - Format: [Oxfmt](/docs/guide/usage/formatter)
+- Type-check: [Type Checker](/docs/guide/usage/typechecker)
 
 ## Build tooling on top of Oxc
 
