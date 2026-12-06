@@ -9,7 +9,7 @@
 # Generated files
 /.vitepress/cache
 /.void
-/.wrangler
+/.cloudflare
 
 # Misc
 .DS_Store

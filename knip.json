@@ -1,9 +1,14 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
-  "entry": [".vitepress/config/index.ts", "src/**/*.md!", ".vitepress/theme/**/*.vue!"],
+  "entry": [
+    ".vitepress/config/index.ts",
+    "cloudflare.config.ts",
+    "src/**/*.md!",
+    ".vitepress/theme/**/*.vue!"
+  ],
   "project": [".vitepress/**/*.{ts,vue}", "src/**/*.md"],
   "ignore": [".vitepress/cache/**", ".vitepress/dist/**", "build/**"],
-  "ignoreDependencies": ["esbuild", "wrangler"],
+  "ignoreDependencies": ["esbuild"],
   "ignoreExportsUsedInFile": true,
   "ignoreIssues": {
     ".vitepress/theme/constants/team.ts": ["exports", "types"]
