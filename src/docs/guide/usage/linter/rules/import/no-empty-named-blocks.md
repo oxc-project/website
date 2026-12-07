@@ -30,11 +30,12 @@ result from accidental deletions or tool-generated code.
 ### Examples
 
 Examples of **incorrect** code for this rule:
-
+<!-- prettier-ignore-start -->
 ```js
-import {} from "mod";
-import Default from "mod";
+import {} from 'mod'
+import Default, {} from 'mod'
 ```
+<!-- prettier-ignore-end -->
 
 Examples of **correct** code for this rule:
 
