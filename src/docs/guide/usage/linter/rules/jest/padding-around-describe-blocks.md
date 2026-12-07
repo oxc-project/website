@@ -2,7 +2,7 @@
 title: "jest/padding-around-describe-blocks | Oxlint"
 rule: "jest/padding-around-describe-blocks"
 category: "Style"
-version: "next"
+version: "1.96.0"
 default: false
 type_aware: false
 fix: "fixable_fix"
@@ -67,7 +67,7 @@ describe("bar", () => {
 
 ## Version
 
-This rule was added in vnext.
+This rule was added in v1.96.0.
 
 ## References
 

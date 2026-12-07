@@ -2,7 +2,7 @@
 title: "jest/padding-around-before-each-blocks | Oxlint"
 rule: "jest/padding-around-before-each-blocks"
 category: "Style"
-version: "next"
+version: "1.96.0"
 default: false
 type_aware: false
 fix: "fixable_fix"
@@ -63,7 +63,7 @@ describe("foo", () => {});
 
 ## Version
 
-This rule was added in vnext.
+This rule was added in v1.96.0.
 
 ## References
 
