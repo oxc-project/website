@@ -52,6 +52,7 @@ outline: deep
 - [nuxt](https://nuxt.com) - Uses `oxc-parser` to [parse code in plugins](https://github.com/nuxt/nuxt/pull/30066)
 - [Elide](https://elide.dev) - Uses `oxc` to strip TypeScript types before execution
 - [Storybook](https://github.com/storybookjs/storybook) - for parsing as part of change detection
+- [PyOXC](https://github.com/Vizonex/pyoxc) - A small parser for parsing javascript to an estree in python.
 
 ## Transformer
 
