@@ -51,9 +51,9 @@ This rule accepts a configuration object with the following properties:
 
 type: `boolean`
 
-default: `false`
+default: `true`
 
-Whether to check constructor methods.
+Whether to check constructor methods. Defaults to `true`.
 
 ### checkDestructured
 
@@ -78,9 +78,9 @@ have a `@param` tag that corresponds to `{a, b}`.
 
 type: `boolean`
 
-default: `true`
+default: `false`
 
-Whether to check getter methods.
+Whether to check getter methods. Defaults to `false`.
 
 ### checkRestProperty
 
@@ -94,9 +94,9 @@ Whether to check rest properties.
 
 type: `boolean`
 
-default: `true`
+default: `false`
 
-Whether to check setter methods.
+Whether to check setter methods. Defaults to `false`.
 
 ### checkTypesPattern
 

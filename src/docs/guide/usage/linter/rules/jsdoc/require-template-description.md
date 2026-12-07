@@ -2,7 +2,7 @@
 title: "jsdoc/require-template-description | Oxlint"
 rule: "jsdoc/require-template-description"
 category: "Style"
-version: "next"
+version: "1.96.0"
 default: false
 type_aware: false
 fix: "none"
@@ -52,7 +52,7 @@ function identity(value) {
 
 ## Version
 
-This rule was added in vnext.
+This rule was added in v1.96.0.
 
 ## References
 
