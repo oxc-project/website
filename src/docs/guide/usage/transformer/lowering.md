@@ -96,7 +96,7 @@ Oxc supports lowering the syntaxes below. Note that RegExp related transformatio
 
 Oxc lowers standard decorators ([the TC39 proposal](https://github.com/tc39/proposal-decorators)) and `accessor` fields.
 
-Oxc follows the latest version of the spec. It has no `version` option. Babel keeps one mode per proposal version (`version: "2023-11"`, `"legacy"`); Oxc implements the current draft spec text ([tc39/ecma262#2417](https://github.com/tc39/ecma262/pull/2417)) and follows it as the draft changes. Where the draft text has a bug, Oxc follows the fix. Its other differences from the draft are bugs, tracked in [#30265](https://github.com/oxc-project/oxc/issues/30265).
+Oxc follows the latest version of the spec. It has no `version` option: it implements the current draft spec text ([tc39/ecma262#2417](https://github.com/tc39/ecma262/pull/2417)) and follows the draft as it changes. Babel instead pins a proposal version (`version: "2023-11"`). Where the draft text has a bug, Oxc follows the fix. Its other known differences from the draft, including a few kept for compatibility with Babel, are tracked in [#30265](https://github.com/oxc-project/oxc/issues/30265).
 
 ### When decorators are lowered
 
