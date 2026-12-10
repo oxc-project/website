@@ -92,6 +92,37 @@ Oxc supports lowering the syntaxes below. Note that RegExp related transformatio
 - RegExp sticky flag (`/foo/y`)
 - RegExp unicode flag (`/foo/u`)
 
+## Decorators
+
+Oxc lowers standard decorators ([the TC39 proposal](https://github.com/tc39/proposal-decorators)) and `accessor` fields.
+
+Oxc follows the latest version of the spec. It has no `version` option. Babel keeps one mode per proposal version (`version: "2023-11"`, `"legacy"`); Oxc implements the current draft spec text ([tc39/ecma262#2417](https://github.com/tc39/ecma262/pull/2417)) and follows it as the draft changes. Where the draft text has a bug, Oxc follows the fix. Its other differences from the draft are bugs, tracked in [#30265](https://github.com/oxc-project/oxc/issues/30265).
+
+### When decorators are lowered
+
+No engine supports standard decorators yet, so the target decides:
+
+- A target that names a numbered ES edition or an engine version lowers them: `es2022`, `chrome100`, or `esnext` listed with an engine version, such as `esnext,chrome100`.
+- `esnext` alone, or no target, keeps them as written.
+- `decorator.lower` (`boolean`, unset by default) overrides the target: `true` lowers them at any target, and `false` keeps them as written at any target. `decorator.legacy: true` overrides both and switches to [TypeScript's experimental decorators](./typescript#decorators).
+
+```js
+import { transform } from "oxc-transform";
+
+const result = await transform("lib.js", sourceCode, {
+  target: "esnext",
+  decorator: {
+    lower: true,
+  },
+});
+```
+
+Decorators on parameters are an error outside legacy mode, as in TypeScript.
+
+### Helpers
+
+Lowered decorators call helpers from `@oxc-project/runtime`. Use the `Runtime` helper mode: in `External` mode the output calls `babelHelpers` functions that Babel doesn't provide.
+
 ## Warnings
 
 Oxc transformer emits warnings for the syntaxes below if the target runtime does not support them.
@@ -161,8 +192,6 @@ See [the TypeScript page](./typescript#useDefineForClassFields) for more informa
 
 The following syntaxes are not lowered by Oxc transformer.
 
-- ESNext
-  - Decorators (tracked at [#9170](https://github.com/oxc-project/oxc/issues/9170)) (Note that [experimental decorators in TypeScript are supported](./typescript#decorators))
 - ES2025
   - RegExp Modifiers (tracked at [#11826](https://github.com/oxc-project/oxc/issues/11826))
   - Duplicate named capture groups (tracked at [#11827](https://github.com/oxc-project/oxc/issues/11827))

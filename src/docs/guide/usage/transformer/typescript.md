@@ -57,7 +57,7 @@ const result = await transform("lib.ts", sourceCode, {
 
 ## Decorators
 
-Oxc transformer supports transforming legacy decorators. This is called experimental decorators in TypeScript.
+Oxc transformer supports transforming legacy decorators. This is called experimental decorators in TypeScript. For standard decorators, see [Syntax Lowering](./lowering#decorators).
 
 If you are using the [`experimentalDecorators`](https://www.typescriptlang.org/tsconfig/#experimentalDecorators) option in the tsconfig, you can use the `decorator.legacy` option.
 If you are using the [`emitDecoratorMetadata`](https://www.typescriptlang.org/tsconfig/#emitDecoratorMetadata) option in the tsconfig, you can use the `decorator.emitDecoratorMetadata` option.
