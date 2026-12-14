@@ -27,18 +27,34 @@ Oxfmt also fits into existing setups:
 - Formats on save in [VS Code, Zed, JetBrains, Neovim, and other LSP-capable editors](./formatter/editors) through `oxfmt --lsp`
 - Pairs with [Oxlint](./linter) for linting, and both can be wired into [coding agents](./coding-agents)
 
-## Actively maintained
+## Prettier-compatible
 
-Oxfmt is part of [Oxc](/docs/guide/what-is-oxc), developed with [VoidZero](https://voidzero.dev), the team behind Vite, Vitest, and Rolldown.
-VoidZero is now part of Cloudflare, and the same team continues to maintain Oxc.
-New versions are released regularly.
-It is used by projects such as Vue.js, Sentry, Electron, Turborepo, and Mastodon. See [more projects](/docs/guide/projects).
+Oxfmt integrates into existing Prettier-based workflows.
 
-## Supported languages
+The Oxfmt CLI follows Prettier's conventions closely enough that most scripts and tooling require little or no modification, though some defaults and CLI options differ.
 
-Support includes JavaScript, JSX, TypeScript, TSX, JSON, JSONC, JSON5, YAML, TOML, HTML, Angular, Vue, Svelte, CSS, SCSS, Less, Markdown, MDX, GraphQL, Ember, Handlebars, and more.
+Oxfmt uses Prettier's output as its baseline, so migrating from recent versions of Prettier produces few formatting differences.
+On real-world code in our [conformance suite](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/conformance/snapshots/live.snap.md) (Vue, Angular, HTML, CSS, Markdown, YAML, and more), about 99% of files match Prettier's output exactly, and every remaining difference is a recorded divergence.
+Oxfmt is tested against Prettier's own test suite for each natively supported language.
+Unexpected differences are treated as bugs.
 
-See [Language support](./formatter/language-support) for the full list and which languages are formatted natively in Rust, and the [compatibility matrix](/compatibility) for detailed framework and file type support.
+See [Migrate from Prettier](./formatter/migrate-from-prettier) to switch.
+
+## Correct and consistent output
+
+Oxfmt departs from Prettier's output for two main reasons:
+
+- [Correctness](./formatter/beyond-prettier#correctness): Oxfmt does not follow output that changes what your code means, drops a comment, or changes again on a second run.
+  For example, it keeps [Angular i18n messages](./formatter/beyond-prettier#angular-i18n-messages) and their translations intact,
+  and keeps [Vue event handlers](./formatter/beyond-prettier#vue-event-handlers-with-semi-false) compiling with `semi: false`.
+- [Consistency](./formatter/beyond-prettier#consistency): where Prettier handles a construct in one place but not in another, Oxfmt takes one of Prettier's own outputs and uses it everywhere.
+  For example, [`# prettier-ignore` in YAML](./formatter/beyond-prettier#yaml-ignore-comments) skips only the next node, as it does in JS and CSS.
+
+The goal is a formatter you can run without reviewing its diff, whether it is you or your AI coding agent running it.
+
+Each divergence is recorded with its reason, an example, and a test.
+For formatting inconsistencies found in Prettier, we have [reported them to the Prettier team](https://github.com/oxc-project/oxc/issues/18717) and are collaborating to converge on expected behavior.
+See [Beyond Prettier](./formatter/beyond-prettier) for examples and the full list.
 
 ## Built for scale
 
@@ -57,23 +73,21 @@ Oxfmt includes built-in features that typically require external Prettier plugin
 - [package.json field sorting](./formatter/sorting#sort-package-json-fields)
 - [Embedded formatting](./formatter/embedded-formatting) (CSS-in-JS, GraphQL, etc.)
 
-See [Beyond Prettier](./formatter/beyond-prettier) for the full list.
-
-## Prettier-compatible
-
-Oxfmt integrates into existing Prettier-based workflows.
-
-The Oxfmt CLI follows Prettier's conventions closely enough that most scripts and tooling require little or no modification, though some defaults and CLI options differ.
-
-Oxfmt uses Prettier's output as its baseline, so migrating from recent versions of Prettier produces few formatting differences.
-Unexpected differences are treated as bugs.
-Where Prettier's behavior is a bug or inconsistent across similar cases, Oxfmt deliberately diverges in favor of correct and consistent output.
-On real-world code in our [conformance suite](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/conformance/snapshots/live.snap.md) (Vue, Angular, HTML, CSS, Markdown, YAML, and more), about 99% of files match Prettier's output exactly, and every remaining difference is a recorded divergence.
-See [Known divergences](./formatter/migrate-from-prettier#known-divergences) for the reasons and the full list.
-
-Oxfmt is tested against Prettier's own test suite for each natively supported language. For formatting inconsistencies found in Prettier, we have [reported them to the Prettier team](https://github.com/oxc-project/oxc/issues/18717) and are collaborating to converge on expected behavior.
-
 No additional dependencies or configuration needed.
+See [Beyond Prettier](./formatter/beyond-prettier#features) for the full list.
+
+## Supported languages
+
+Support includes JavaScript, JSX, TypeScript, TSX, JSON, JSONC, JSON5, YAML, TOML, HTML, Angular, Vue, Svelte, CSS, SCSS, Less, Markdown, MDX, GraphQL, Ember, Handlebars, and more.
+
+See [Language support](./formatter/language-support) for the full list and which languages are formatted natively in Rust, and the [compatibility matrix](/compatibility) for detailed framework and file type support.
+
+## Actively maintained
+
+Oxfmt is part of [Oxc](/docs/guide/what-is-oxc), developed with [VoidZero](https://voidzero.dev), the team behind Vite, Vitest, and Rolldown.
+VoidZero is now part of Cloudflare, and the same team continues to maintain Oxc.
+New versions are released regularly.
+It is used by projects such as Vue.js, Sentry, Electron, Turborepo, and Mastodon. See [more projects](/docs/guide/projects).
 
 ## Getting started
 
