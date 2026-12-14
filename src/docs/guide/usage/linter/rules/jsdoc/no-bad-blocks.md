@@ -2,7 +2,7 @@
 title: "jsdoc/no-bad-blocks | Oxlint"
 rule: "jsdoc/no-bad-blocks"
 category: "Style"
-version: "next"
+version: "1.97.0"
 default: false
 type_aware: false
 fix: "fixable_fix"
@@ -71,7 +71,7 @@ Also report comments with three or more opening asterisks that contain no tags.
 
 ## Version
 
-This rule was added in vnext.
+This rule was added in v1.97.0.
 
 ## References
 

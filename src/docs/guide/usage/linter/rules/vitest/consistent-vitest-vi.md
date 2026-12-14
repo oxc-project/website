@@ -5,7 +5,7 @@ category: "Style"
 version: "1.37.0"
 default: false
 type_aware: false
-fix: "fixable_fix"
+fix: "conditional_fix"
 upstream: "https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/consistent-vitest-vi.md"
 ---
 
