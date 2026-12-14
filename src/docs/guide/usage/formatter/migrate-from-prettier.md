@@ -51,7 +51,7 @@ Once installed, run `/migrate-oxfmt` to perform the migration.
 
 ## Before you migrate
 
-Oxfmt is compatible with Prettier v3.9.9 for many configurations.
+Oxfmt is compatible with Prettier v3.10.1 for many configurations.
 
 Key differences:
 
@@ -63,41 +63,15 @@ See [Unsupported features](/docs/guide/usage/formatter/unsupported-features) for
 
 ### Known divergences
 
-For features Prettier does not have (built-in plugins, TOML, Markdown container directives, etc.), see [Beyond Prettier](/docs/guide/usage/formatter/beyond-prettier).
+Oxfmt uses Prettier's output as its baseline, but departs from it where Prettier's output changes what the code means, or is inconsistent across similar cases.
+See [Beyond Prettier](/docs/guide/usage/formatter/beyond-prettier) for the reasons, examples, and [all divergences](/docs/guide/usage/formatter/beyond-prettier#all-divergences).
 
-Oxfmt uses Prettier's output as its baseline, but does not reproduce its bugs.
-We continuously review Prettier's output on its own test suite and real-world code,
-and fix cases where it is a bug or inconsistent across similar cases.
-
-In practice, they rarely show up:
-on real-world code in our [conformance suite](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/conformance/snapshots/live.snap.md), about 99% of files match Prettier's output exactly,
-and every remaining difference is one of these divergences.
-
-Each case found so far (200+) is recorded with its reason, an example, and a test.
-The main reasons are:
-
-- Meaning: Prettier's output would change what the code means, or no longer parse
-- Comments and stability: Prettier's output would drop a comment, detach it from the code it applies to, or change again on a second run
-- Consistency: Prettier prints the same construct differently depending on context, and Oxfmt uses one of Prettier's own outputs everywhere
-
-If a difference after migrating is listed below, it is intended and does not need to be reverted.
+If a difference after migrating is listed there, it is intended and does not need to be reverted.
 Any other difference is treated as a bug, so please [report it](https://github.com/oxc-project/oxc/issues).
 
-Where relevant, they are reported to the Prettier team, and we are collaborating to converge on expected behavior.
-The full lists per language:
+## Step 1: Upgrade Prettier to v3.10.1 (optional)
 
-- [JavaScript / TypeScript](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter/DIVERGENCES.md)
-- [CSS / SCSS / Less](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_css/DIVERGENCES.md)
-- [JSON](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_json/DIVERGENCES.md)
-- [GraphQL](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_graphql/DIVERGENCES.md)
-- [YAML](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_yaml/DIVERGENCES.md)
-- [Markdown](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_markdown/DIVERGENCES.md)
-- [HTML / Vue / Angular](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_htmlish/DIVERGENCES.md)
-- [Embedded formatting](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/DIVERGENCES.md)
-
-## Step 1: Upgrade Prettier to v3.9.9 (optional)
-
-Oxfmt's output is closest to Prettier v3.9.9. Upgrading first minimizes formatting differences.
+Oxfmt's output is closest to Prettier v3.10.1. Upgrading first minimizes formatting differences.
 
 ## Step 2: Install Oxfmt
 
