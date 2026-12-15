@@ -199,7 +199,7 @@ Add ignore patterns from the command line:
 oxlint --ignore-pattern "dist/**" --ignore-pattern "*.min.js"
 ```
 
-Disable `.eslintignore` and CLI ignore options:
+Disable every ignore source, including `.gitignore` and `ignorePatterns`:
 
 ```sh
 oxlint --no-ignore

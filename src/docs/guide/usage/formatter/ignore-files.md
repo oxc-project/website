@@ -60,6 +60,7 @@ Files ignored by `.gitignore` **can still be formatted** if explicitly specified
 Note that this exception applies to explicitly specified **files** only.
 A directory target is still traversed with `.gitignore` applied, so `oxfmt dist` does not format files under an ignored `dist/`.
 To format them, specify files: `oxfmt dist/index.js`, or use a shell-expanded (unquoted) glob like `oxfmt dist/**/*.js`.
+Or use [`--no-ignore=vcs`](#disable-ignoring).
 
 ## VCS directories and `node_modules`
 
@@ -78,3 +79,22 @@ Supported for Prettier compatibility. Uses `.gitignore` syntax.
 Files in `.prettierignore` cannot be formatted, even when explicitly specified.
 
 For new projects, prefer `ignorePatterns`.
+
+## Disable ignoring
+
+To disable every ignore source, use `--no-ignore`:
+
+```bash
+oxfmt --no-ignore
+```
+
+To disable only some of them, pass a comma-separated list of kinds, such as `vcs` for `.gitignore`:
+
+```bash
+# Format gitignored files, such as build output
+oxfmt --no-ignore=vcs
+```
+
+See [`--no-ignore`](./cli#ignore-options) for every kind.
+
+[VCS directories, `node_modules`](#vcs-directories-and-node-modules) and [lock files](#lock-files) are still skipped.
