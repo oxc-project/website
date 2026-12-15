@@ -2,7 +2,7 @@
 title: "jsdoc/require-asterisk-prefix | Oxlint"
 rule: "jsdoc/require-asterisk-prefix"
 category: "Style"
-version: "next"
+version: "1.97.0"
 default: false
 type_aware: false
 fix: "fixable_fix"
@@ -96,7 +96,7 @@ Forbid an asterisk on the lines of these tags.
 
 ## Version
 
-This rule was added in vnext.
+This rule was added in v1.97.0.
 
 ## References
 
