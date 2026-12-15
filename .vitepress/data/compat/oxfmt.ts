@@ -22,15 +22,10 @@ const associationsDoc = {
   url: "/docs/guide/usage/formatter/config#associations",
 };
 
-export const NOTE_ID_NEEDS_ASTRO_COMPILER = 3;
 export const NOTE_ID_NO_GJS_GTS = 6;
 export const NOTE_ID_ANGULAR_HTML = 7;
 export const NOTE_ID_NEEDS_SVELTE_COMPILER = 8;
 
-const needsAstroCompiler = {
-  noteId: NOTE_ID_NEEDS_ASTRO_COMPILER,
-  notes: "Requires installing `@astrojs/compiler-rs` separately",
-};
 const needsSvelteCompiler = {
   noteId: NOTE_ID_NEEDS_SVELTE_COMPILER,
   notes: "Requires installing `svelte/compiler` separately",
@@ -82,12 +77,7 @@ export const oxfmtEntries: CompatEntry[] = [
   },
   { frameworkId: "nextjs", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
   { frameworkId: "nuxt", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
-  {
-    frameworkId: "astro",
-    toolId: "oxfmt",
-    featureId: "format",
-    status: { level: "full", ...needsAstroCompiler },
-  },
+  { frameworkId: "astro", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
   { frameworkId: "remix", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
   {
     frameworkId: "sveltekit",
