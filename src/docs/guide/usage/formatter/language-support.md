@@ -11,7 +11,7 @@ Oxfmt formats a wide range of file types. Most are handled by Oxfmt's own **nati
 Native formats run entirely in Rust with no Node.js round-trip, so they are the fastest. Prettier-backed formats ship inside the `oxfmt` package and need no extra setup. Except:
 
 - `.svelte` requires the `svelte` package to be installed and the [`svelte`](./config-file-reference#svelte) option to be enabled.
-- `.astro` requires the `@astrojs/compiler-rs` package to be installed and the [`astro`](./config-file-reference#astro) option to be enabled.
+- ` ```astro ` code blocks in `.mdx` require the `@astrojs/compiler-rs` package to be installed and the [`astro`](./config-file-reference#astro) option to be enabled.
 
 :::
 
@@ -32,6 +32,7 @@ Formatted directly by Oxfmt, with no Prettier dependency:
 | HTML                 | `.html`, `.htm`, `.xhtml`, and more           |
 | Vue                  | `.vue`                                        |
 | Angular              | `.component.html`                             |
+| Astro                | `.astro`                                      |
 
 Detection also covers many well-known config files by name. For example `.babelrc` and `.swcrc` are treated as JSON.
 
@@ -55,7 +56,6 @@ These are being actively ported to Rust. As each native formatter lands, its lan
 | Language   | Extensions            |
 | ---------- | --------------------- |
 | Svelte     | `.svelte`             |
-| Astro      | `.astro`              |
 | MDX        | `.mdx`                |
 | Handlebars | `.hbs`, `.handlebars` |
 | MJML       | `.mjml`               |
@@ -66,7 +66,7 @@ Oxfmt also formats code embedded inside JS/TS template literals and Markdown cod
 
 The same split as above applies: languages in the [Native](#native) list are formatted natively, while those in the [Prettier-backed](#prettier-backed) list go through Prettier. See [Embedded Formatting](./embedded-formatting) for details and examples.
 
-For `.svelte` and `.astro` files, embedded JS/TS (such as `<script>` blocks) is formatted by native formatter rather than Prettier. Embedded JS/TS in the other Prettier-backed formats (such as MDX) is still formatted by Prettier. This also applies to Svelte code embedded in other files (such as a `svelte` code block in Markdown), since the whole block is delegated to Prettier.
+For `.svelte` files, embedded JS/TS (such as `<script>` blocks) is formatted by native formatter rather than Prettier. Embedded JS/TS in the other Prettier-backed formats (such as MDX) is still formatted by Prettier. This also applies to Svelte code embedded in other files (such as a `svelte` code block in Markdown), since the whole block is delegated to Prettier.
 
 ## See also
 

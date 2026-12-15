@@ -22,7 +22,7 @@ const x = () => { return 2; };
 ```
 <!-- prettier-ignore-end -->
 
-For JS in Vue, Svelte, and Astro files, use `oxfmt-ignore` inside the `<script>` tag:
+For JS in Vue, Svelte, and Astro files, use `oxfmt-ignore` inside the `<script>` tag, or Astro's `---` frontmatter:
 
 <!-- prettier-ignore-start -->
 ```vue
@@ -36,11 +36,12 @@ const a    = 42;
 Other [native](./language-support#native) languages also support `oxfmt-ignore` in their own comment syntax:
 
 - `<!-- oxfmt-ignore -->` for HTML, Vue, Angular, and Markdown
+- `<!-- oxfmt-ignore -->` or `{/* oxfmt-ignore */}` for Astro
 - `/* oxfmt-ignore */` for CSS, SCSS, and Less
 - `// oxfmt-ignore` or `/* oxfmt-ignore */` for JSON, JSONC, and JSON5
 - `# oxfmt-ignore` for YAML, GraphQL, and TOML
 
-For the rest of Svelte and Astro files (e.g., markup, `<style>`) and other [Prettier-backed](./language-support#prettier-backed) files, use `prettier-ignore` comment. See also Prettier's [ignore documentation](https://prettier.io/docs/ignore).
+For the rest of Svelte files (e.g., markup, `<style>`) and other [Prettier-backed](./language-support#prettier-backed) files, use `prettier-ignore` comment. See also Prettier's [ignore documentation](https://prettier.io/docs/ignore).
 
 ## Ignore a range in Markdown
 
@@ -61,7 +62,7 @@ Elsewhere, such as in a list item, they are plain HTML comments.
 
 ## Ignore attributes in HTML
 
-For HTML, Vue, and Angular, `<!-- oxfmt-ignore-attribute -->` keeps the attributes of the next element as written.
+For HTML, Vue, Angular, and Astro, `<!-- oxfmt-ignore-attribute -->` keeps the attributes of the next element as written.
 The rest of the element, including its children, is still formatted.
 
 To keep only some attributes, list their names after it:
