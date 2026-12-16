@@ -63,16 +63,6 @@ export const sharedConfig = {
   transformPageData(pageData) {
     pageData.frontmatter.head ??= [];
 
-    if (pageData.frontmatter.canonical) {
-      pageData.frontmatter.head.push([
-        "link",
-        {
-          rel: "canonical",
-          href: pageData.frontmatter.canonical,
-        },
-      ]);
-    }
-
     // Add page-specific Open Graph and Twitter meta tags
     const title = pageData.frontmatter.title || pageData.title;
     const description =
@@ -80,14 +70,17 @@ export const sharedConfig = {
       pageData.description ||
       "A collection of high-performance JavaScript tools written in Rust";
 
-    // Construct the canonical URL for the page
-    let url = "https://oxc.rs";
-    if (pageData.relativePath !== "index.md") {
-      const path = pageData.relativePath.replace(/\.md$/, ".html").replace(/\/index\.html$/, "/");
-      if (path !== "index.html") {
-        url += "/" + path.replace(/^\/+/, "");
-      }
-    }
+    // Construct the canonical URL matching Cloudflare Workers auto-trailing-slash handling
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
+    const url = path ? `https://oxc.rs/${path.replace(/^\/+/, "")}` : "https://oxc.rs/";
+
+    pageData.frontmatter.head.push([
+      "link",
+      {
+        rel: "canonical",
+        href: pageData.frontmatter.canonical || url,
+      },
+    ]);
 
     if (title) {
       pageData.frontmatter.head.push(["meta", { property: "og:title", content: title }]);
