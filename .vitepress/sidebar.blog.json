@@ -1,5 +1,9 @@
 [
   {
+    "text": "tsrs 7.1: TypeScript in Rust, now stable",
+    "link": "/blog/2026-12-18-tsrs-7-1"
+  },
+  {
     "text": "Faster type-aware linting with tsrs",
     "link": "/blog/2026-11-17-faster-type-aware-linting-with-tsrs"
   },
