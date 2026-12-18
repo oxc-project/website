@@ -48,7 +48,7 @@ $ vp upgrade # since v1.7.0
 $ vp check # or vp lint
 ```
 
-If you are using Oxlint directly, upgrade to the latest versions of Oxlint and `tsrs`. Once installed, Oxlint will automatically use `tsrs` for type-aware linting and typechecking.
+If you are using Oxlint directly, upgrade to the latest versions of Oxlint and [`tsrs`](/docs/guide/usage/typechecker). Once installed, Oxlint will automatically use `tsrs` for type-aware linting and typechecking. See the [Type Checker guide](/docs/guide/usage/typechecker) for standalone type checking, editor setup, and fast mode details.
 
 ```sh
 $ pnpm i -D oxlint tsrs
