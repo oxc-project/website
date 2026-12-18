@@ -106,6 +106,14 @@ export const sharedConfig = {
     }
 
     pageData.frontmatter.head.push(["meta", { property: "og:url", content: url }]);
+
+    const { date } = pageData.frontmatter;
+    if (date && pageData.relativePath.startsWith("blog/")) {
+      pageData.frontmatter.head.push(
+        ["meta", { property: "og:type", content: "article" }],
+        ["meta", { property: "article:published_time", content: new Date(date).toISOString() }],
+      );
+    }
   },
   themeConfig: {
     variant: "oxc",

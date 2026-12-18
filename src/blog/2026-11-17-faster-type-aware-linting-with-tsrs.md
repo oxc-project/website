@@ -1,5 +1,6 @@
 ---
 title: Faster type-aware linting with tsrs
+date: 2026-11-17
 outline: deep
 authors:
   - cameron

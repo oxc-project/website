@@ -1,5 +1,6 @@
 ---
 title: Oxlint Import Plugin Alpha
+date: 2024-05-04
 outline: deep
 authors:
   - boshen

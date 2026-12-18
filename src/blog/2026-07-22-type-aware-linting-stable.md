@@ -1,5 +1,6 @@
 ---
 title: "Type-Aware Linting Stable"
+date: 2026-07-22
 outline: deep
 authors:
   - cameron

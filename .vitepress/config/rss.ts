@@ -82,13 +82,10 @@ export const rssConfig = defineConfig({
     );
 
     for (const { url, excerpt, frontmatter, html } of posts) {
-      const result = url.match(/blog\/(?<dateGroup>\d{4}-\d{2}-\d{2})-.*$/);
-      // The date is required by the `feed` package, but the logic that deals with date parsing from blog posts in this repo doesn't guarantee a date
-      if (!result || !result.groups) {
+      const date = new Date(frontmatter.date);
+      if (Number.isNaN(date.getTime())) {
         throw new Error(`Blog post at ${url} does not have a valid date.`);
       }
-      const { dateGroup } = result.groups;
-      const date = new Date(dateGroup);
 
       feed.addItem({
         title: frontmatter.title,

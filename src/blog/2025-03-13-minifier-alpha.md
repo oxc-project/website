@@ -1,5 +1,6 @@
 ---
 title: Oxc Minifier Alpha
+date: 2025-03-13
 outline: deep
 authors:
   - boshen

@@ -2,11 +2,12 @@
 import { TEAM_MEMBERS_MAP } from "@constants/team";
 import type { TeamMember } from "@constants/team";
 import { useData } from "vitepress";
-import { computed, onMounted, ref, watchEffect } from "vue";
+import { computed } from "vue";
+import BlogPostDate from "./BlogPostDate.vue";
 
 const vitePressData = useData();
 const title = computed<string>(() => vitePressData.frontmatter.value.title);
-const lang = computed<string>(() => vitePressData.lang.value);
+const date = computed<string>(() => vitePressData.frontmatter.value.date);
 const authors = computed(() =>
   (vitePressData.frontmatter.value.authors as TeamMember["id"][]).flatMap((id) => {
     const member = TEAM_MEMBERS_MAP[id];
@@ -22,37 +23,13 @@ const authors = computed(() =>
     return [];
   }),
 );
-const date = computed(() => {
-  const filePath = vitePressData.page.value.filePath;
-  const result = filePath.match(/blog\/(?<date>\d{4}-\d{2}-\d{2})-.*$/);
-  const { date } = result?.groups ?? {};
-
-  if (date) {
-    return new Date(date);
-  }
-  return null;
-});
-const isoDatetime = computed(() => date.value?.toISOString() ?? null);
-const datetime = ref("");
-
-// set time on mounted hook to avoid hydration mismatch due to
-// potential differences in timezones of the server and clients
-onMounted(() => {
-  watchEffect(() => {
-    if (date.value) {
-      datetime.value = new Intl.DateTimeFormat(lang.value, { dateStyle: "long" }).format(
-        date.value,
-      );
-    }
-  });
-});
 </script>
 
 <template>
   <header class="AppBlogPostHeader">
     <h1>{{ title }}</h1>
-    <p v-if="isoDatetime">
-      <time :datetime="isoDatetime">{{ datetime }}</time>
+    <p>
+      <BlogPostDate :date="date" />
     </p>
     <ul class="authors">
       <li v-for="{ avatar, link, name, title } in authors" :key="name" class="author">

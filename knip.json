@@ -4,6 +4,7 @@
     ".vitepress/config/index.ts",
     "cloudflare.config.ts",
     "src/**/*.md!",
+    ".vitepress/theme/**/*.data.ts!",
     ".vitepress/theme/**/*.vue!"
   ],
   "project": [".vitepress/**/*.{ts,vue}", "src/**/*.md"],
