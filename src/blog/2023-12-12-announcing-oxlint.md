@@ -1,5 +1,6 @@
 ---
 title: Oxlint General Availability
+date: 2023-12-12
 outline: deep
 authors:
   - boshen

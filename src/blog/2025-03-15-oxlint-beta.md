@@ -1,5 +1,6 @@
 ---
 title: Oxlint Beta
+date: 2025-03-15
 outline: deep
 authors:
   - boshen

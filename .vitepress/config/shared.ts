@@ -107,13 +107,11 @@ export const sharedConfig = {
 
     pageData.frontmatter.head.push(["meta", { property: "og:url", content: url }]);
 
-    const postDate = pageData.relativePath.match(/^blog\/(\d{4}-\d{2}-\d{2})-/)?.[1];
-    if (postDate) {
-      const publishedAt = `${postDate}T00:00:00Z`;
+    const { date } = pageData.frontmatter;
+    if (date && pageData.relativePath.startsWith("blog/")) {
       pageData.frontmatter.head.push(
         ["meta", { property: "og:type", content: "article" }],
-        ["meta", { property: "og:published_at", content: publishedAt }],
-        ["meta", { property: "article:published_time", content: publishedAt }],
+        ["meta", { property: "article:published_time", content: new Date(date).toISOString() }],
       );
     }
   },
