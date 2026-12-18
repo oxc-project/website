@@ -7,7 +7,7 @@ outline: deep
 # Type Checker
 
 ::: info TypeScript compatibility
-`tsrs` currently targets TypeScript 7.1 RC. See the [compatibility status](https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md) for supported features and known gaps.
+[tsrs 7.1](/blog/2026-12-18-tsrs-7-1) is the first stable release and targets TypeScript 7.1. See the [compatibility status](https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md) for supported features and known gaps.
 :::
 
 [`tsrs`](https://github.com/oxc-project/tsrs) is a Rust port of the TypeScript compiler and language server, incubated as part of Oxc. Cloudflare, VoidZero, and Max Schwenk are developing it in collaboration with the TypeScript team.
@@ -16,13 +16,13 @@ The goal is faster type checking and lower memory use while preserving upstream 
 
 ## Quickstart
 
-Install [`tsrs`](https://npmx.dev/package/tsrs) and use it as you would `tsc`.
+Install [`tsrs`](https://npmx.dev/package/tsrs) and run it with your existing `tsconfig.json`.
 
 ::: code-group
 
 ```sh [npm]
 npm add -D tsrs
-npm exec tsrs
+npm exec -- tsrs --noEmit
 ```
 
 ```sh [pnpm]
@@ -32,7 +32,7 @@ pnpm exec tsrs
 
 ```sh [yarn]
 yarn add -D tsrs
-yarn exec tsrs
+yarn run tsrs
 ```
 
 ```sh [bun]
@@ -83,7 +83,7 @@ For Windows and other editors, see the [language server setup guide](https://git
 - If your config uses legacy options such as `baseUrl`, check which options TypeScript 7 removed and how to migrate them. See the [TypeScript migration guide](https://github.com/microsoft/TypeScript/issues/62508#issuecomment-3348649259).
 - Use an existing config or create `tsconfig.json` by hand. `tsrs --init` is currently unsupported. See [differences from upstream TypeScript](https://github.com/oxc-project/tsrs/blob/main/docs/DEFAULTS.md).
 - If the launcher cannot find the native binary, check that your install includes optional dependencies. See the [compatibility table](https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md) for supported platforms.
-- When comparing diagnostics, use TypeScript 7.1 RC at the upstream commit shown by `pnpm exec tsrs --version`. If the results differ, include the version, command, and a minimal reproduction in your [bug report](https://github.com/oxc-project/tsrs/issues).
+- Compare diagnostics against the TypeScript version shown by `tsrs --version`. Patch numbers can differ: `tsrs@7.1.0` ports `typescript@7.1.2`. If you find a difference, include both versions, the commands you ran, and a minimal reproduction in your [bug report](https://github.com/oxc-project/tsrs/issues).
 
 ## Links
 
