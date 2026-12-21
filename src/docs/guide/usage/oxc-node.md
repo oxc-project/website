@@ -127,7 +127,29 @@ The runner reads `tsconfig.json` from the current working directory. Set `OXC_TS
 OXC_TSCONFIG_PATH=./config/tsconfig.dev.json oxnode ./src/index.ts
 ```
 
-The transformer uses relevant compiler options for module format, JSX, decorators, class fields, and rewriting relative import extensions. TypeScript types are stripped during transformation; the runner does not type-check your program.
+The transformer uses relevant compiler options for module format, JSX, decorators, class fields, and rewriting relative import extensions.
+
+## TypeScript support
+
+The runner compiles TypeScript with Oxc's transformer instead of erasing types, so it supports syntax that Node.js's built-in type stripping rejects:
+
+- `enum` and `const enum` declarations.
+- `namespace` declarations that contain values.
+- Constructor parameter properties, such as `constructor(private name: string)`.
+- Legacy decorators, when `experimentalDecorators` is enabled in `tsconfig.json`. The runner also emits decorator metadata when `emitDecoratorMetadata` is enabled.
+- `import x = require()` and `export =` in CommonJS files.
+- JSX and TSX.
+
+The runner transforms each file on its own, without type information, so it has the same restrictions as TypeScript's [`isolatedModules`](https://www.typescriptlang.org/tsconfig/#isolatedModules) option:
+
+- Re-export types with `export type`. In an ES module, `export { SomeInterface } from "./types"` fails at runtime because the runner cannot tell that `SomeInterface` is a type.
+- Ambient `declare const enum` declarations from `.d.ts` files have no runtime value.
+
+Enable `isolatedModules` or `verbatimModuleSyntax` in `tsconfig.json` so that `tsc` reports these cases.
+
+The runner does not support standard (TC39) decorators yet. Without `experimentalDecorators`, it reports an error for any decorator.
+
+The runner does not type-check your program. Run `tsc --noEmit` to check types.
 
 ## Links
 
