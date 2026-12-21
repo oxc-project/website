@@ -94,34 +94,74 @@ Oxc supports lowering the syntaxes below. Note that RegExp related transformatio
 
 ## Decorators
 
-Oxc lowers standard decorators ([the TC39 proposal](https://github.com/tc39/proposal-decorators)) and `accessor` fields.
+Oxc lowers standard decorators ([the TC39 proposal](https://github.com/tc39/proposal-decorators)) and auto-accessors.
 
-Oxc follows the latest version of the spec. It has no `version` option: it implements the current draft spec text ([tc39/ecma262#2417](https://github.com/tc39/ecma262/pull/2417)) and follows the draft as it changes. Babel instead pins a proposal version (`version: "2023-11"`). Where the draft text has a bug, Oxc follows the fix. Its other known differences from the draft, including a few kept for compatibility with Babel, are tracked in [#30265](https://github.com/oxc-project/oxc/issues/30265).
+Oxc follows the current decorators proposal. It includes fixes for known issues recorded in the [proposal repository](https://github.com/tc39/proposal-decorators/issues). Other differences are tracked in [#30265](https://github.com/oxc-project/oxc/issues/30265).
 
 ### When decorators are lowered
 
-No engine supports standard decorators yet, so the target decides:
+Oxc keeps standard decorators when the target is `esnext` or no target is set. It lowers them for a concrete target such as `es2022` or `chrome100`.
 
-- A target that names a numbered ES edition or an engine version lowers them: `es2022`, `chrome100`, or `esnext` listed with an engine version, such as `esnext,chrome100`.
-- `esnext` alone, or no target, keeps them as written.
-- `decorator.lower` (`boolean`, unset by default) overrides the target: `true` lowers them at any target, and `false` keeps them as written at any target. `decorator.legacy: true` overrides both and switches to [TypeScript's experimental decorators](./typescript#decorators).
+With a concrete target, Oxc lowers the decorator and, in the default runtime helper mode, imports the helpers it needs from `@oxc-project/runtime`:
 
 ```js
-import { transform } from "oxc-transform";
+// Input
+function logged(value, context) {
+  console.log(context.name);
+  return value;
+}
 
-const result = await transform("lib.js", sourceCode, {
+@logged
+class Example {}
+```
+
+```js
+// Options
+{
+  target: "es2022",
+  sourceType: "module",
+}
+```
+
+```js
+// Output
+import _decoratorStart from "@oxc-project/runtime/helpers/decoratorStart";
+import _decorateElement from "@oxc-project/runtime/helpers/decorateElement";
+import _runInitializers from "@oxc-project/runtime/helpers/runInitializers";
+
+var _Example_decorators;
+let _init;
+
+function logged(value, context) {
+  console.log(context.name);
+  return value;
+}
+
+_Example_decorators = [[void 0, logged]];
+class Example {}
+
+_init = _decoratorStart(null);
+Example = _decorateElement(_init, 0, "Example", _Example_decorators, Example);
+_runInitializers(_init, 1, Example);
+```
+
+Use `decorator.lower` to override the target:
+
+```js
+// Lower decorators even with an esnext target.
+await transform("lib.js", sourceCode, {
   target: "esnext",
-  decorator: {
-    lower: true,
-  },
+  decorator: { lower: true },
+});
+
+// Keep decorators even with an es2022 target.
+await transform("lib.js", sourceCode, {
+  target: "es2022",
+  decorator: { lower: false },
 });
 ```
 
-Decorators on parameters are an error outside legacy mode, as in TypeScript.
-
-### Helpers
-
-Lowered decorators call helpers from `@oxc-project/runtime`. Use the `Runtime` helper mode: in `External` mode the output calls `babelHelpers` functions that Babel doesn't provide.
+`decorator.legacy: true` switches to [TypeScript's experimental decorators](./typescript#decorators) and takes precedence over `decorator.lower`. Legacy decorators are always lowered, so `decorator.lower` has no effect in legacy mode. Decorators on parameters are an error outside legacy mode, as in TypeScript.
 
 ## Warnings
 
