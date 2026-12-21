@@ -145,11 +145,15 @@ The runner transforms each file on its own, without type information, so it has 
 - Re-export types with `export type`. In an ES module, `export { SomeInterface } from "./types"` fails at runtime because the runner cannot tell that `SomeInterface` is a type.
 - Ambient `declare const enum` declarations from `.d.ts` files have no runtime value.
 
-Enable `isolatedModules` or `verbatimModuleSyntax` in `tsconfig.json` so that `tsc` reports these cases.
+Enable `isolatedModules` or `verbatimModuleSyntax` in `tsconfig.json` so that type checking reports these cases.
 
 The runner does not support standard (TC39) decorators yet. Without `experimentalDecorators`, it reports an error for any decorator.
 
-The runner does not type-check your program. Run `tsc --noEmit` to check types.
+The runner does not type-check your program. Use [Oxlint's type checking](./linter/type-aware#type-checking-diagnostics) to report TypeScript errors:
+
+```sh
+oxlint --type-aware --type-check
+```
 
 ## Links
 
