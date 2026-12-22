@@ -124,6 +124,7 @@ It reads the Prettier config in the current directory and creates `.oxfmtrc.json
 - `.prettierignore` patterns are migrated to `ignorePatterns`.
 - Options of `prettier-plugin-tailwindcss`, `prettier-plugin-svelte`, `prettier-plugin-astro` and `prettier-plugin-packagejson` are migrated to the built-in equivalents. Other plugins are skipped with a warning.
 - `printWidth` is set to `80` if not specified, to keep Prettier's default.
+  - If `max_line_length` in `.editorconfig` applies instead, it is left unset, since Oxfmt reads that too.
 
 Things to do manually:
 
