@@ -34,7 +34,7 @@ Oxfmt integrates into existing Prettier-based workflows.
 The Oxfmt CLI follows Prettier's conventions closely enough that most scripts and tooling require little or no modification, though some defaults and CLI options differ.
 
 Oxfmt uses Prettier's output as its baseline, so migrating from recent versions of Prettier produces few formatting differences.
-On real-world code in our [conformance suite](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/conformance/snapshots/live.snap.md) (Vue, Angular, HTML, CSS, Markdown, YAML, and more), about 99% of files match Prettier's output exactly, and every remaining difference is a recorded divergence.
+On real-world code in our [conformance suite](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/conformance/snapshots/live.snap.md) (Vue, Angular, Svelte, Astro, HTML, CSS, Markdown, YAML, and more), about 96% of files match Prettier's output exactly, and every remaining difference is a recorded divergence.
 Oxfmt is tested against Prettier's own test suite for each natively supported language.
 Unexpected differences are treated as bugs.
 

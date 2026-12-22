@@ -7,7 +7,7 @@ description: Where and why Oxfmt departs from Prettier's output, and features Pr
 
 Oxfmt uses Prettier's output as its baseline.
 If you are used to Prettier's layout, Oxfmt's output is almost always the same:
-on real-world code in our [conformance suite](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/conformance/snapshots/live.snap.md), about 99% of files match Prettier's output exactly.
+on real-world code in our [conformance suite](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/conformance/snapshots/live.snap.md), about 96% of files match Prettier's output exactly.
 
 It departs from Prettier for two main reasons:
 
@@ -15,7 +15,7 @@ It departs from Prettier for two main reasons:
 - [Consistency](#consistency): Prettier formats the same construct differently depending on the language or context
 
 The examples on this page are a small selection.
-More than 200 cases are recorded so far, see [all divergences](#all-divergences).
+More than 300 cases are recorded so far, see [all divergences](#all-divergences).
 
 On top of that, Oxfmt ships [features](#features) that Prettier lacks or needs plugins for.
 
@@ -171,6 +171,23 @@ Vue's compiler removes whitespace that contains a line break between elements.
 Prettier turns the space into a line break, so the page renders "Free shippingon all orders".
 To keep the space, Oxfmt breaks inside the tag instead, as Prettier does in other whitespace-sensitive places in HTML.
 See [details](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_htmlish/DIVERGENCES.md#vue-element-gap-kind).
+
+### Svelte: Quotes in attributes
+
+An attribute value that contains `"` keeps its `'` quotes:
+
+<!-- oxfmt-ignore-start -->
+```svelte
+<!-- input (unchanged by Oxfmt) -->
+<input placeholder='Try "hello world"' />
+
+<!-- Prettier -->
+<input placeholder="Try "hello world"" />
+```
+<!-- oxfmt-ignore-end -->
+
+Prettier always writes `"`, which ends the value early, and the component no longer compiles.
+See [details](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_htmlish/DIVERGENCES.md#svelte-attribute-quotes).
 
 ### Markdown: GitHub alerts
 
@@ -385,6 +402,32 @@ Prettier leaves them as written.
 Likewise, the triggers and conditions in `@defer` parameters are formatted, as Prettier formats the conditions of `@if`.
 See details on [`@for`](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/DIVERGENCES.md#js-in-angular-for-let-formatted) and [`@defer`](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/DIVERGENCES.md#js-in-angular-defer-parameters-formatted).
 
+### Svelte: Long block conditions
+
+A block such as `{#if}` or `{#each}` that exceeds `printWidth` is broken, as Prettier breaks Angular's `@if (...)`:
+
+<!-- oxfmt-ignore-start -->
+```svelte
+<!-- input (unchanged by Prettier) -->
+{#if user?.isAdmin && !user.suspended && organization.plan === "enterprise" && features.auditLog}
+  <AuditLog />
+{/if}
+
+<!-- Oxfmt, printWidth: 80 -->
+{#if
+  user?.isAdmin &&
+  !user.suspended &&
+  organization.plan === "enterprise" &&
+  features.auditLog
+}
+  <AuditLog />
+{/if}
+```
+<!-- oxfmt-ignore-end -->
+
+Prettier keeps it on one line, however long.
+See [details](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/DIVERGENCES.md#svelte-block-head-breaks).
+
 ### HTML in JS: Dynamic end tags
 
 In `html` tagged templates (Lit, Solid, etc.), an element whose end tag is a `${}` expression is formatted,
@@ -445,7 +488,7 @@ See [details](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_
 ## All divergences
 
 The examples above are only some of them.
-Every case found so far, more than 200 across all languages, is recorded with its reason, an example, and a test.
+Every case found so far, more than 300 across all languages, is recorded with its reason, an example, and a test.
 Where relevant, they are reported to the Prettier team, and we are collaborating to converge on expected behavior.
 A difference from Prettier that is not listed is treated as a bug, so please [report it](https://github.com/oxc-project/oxc/issues).
 The full lists per language:
@@ -456,7 +499,7 @@ The full lists per language:
 - [GraphQL](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_graphql/DIVERGENCES.md)
 - [YAML](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_yaml/DIVERGENCES.md)
 - [Markdown](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_markdown/DIVERGENCES.md)
-- [HTML / Vue / Angular](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_htmlish/DIVERGENCES.md)
+- [HTML / Vue / Angular / Astro / Svelte](https://github.com/oxc-project/oxc/blob/main/crates/oxc_formatter_htmlish/DIVERGENCES.md)
 - [Embedded formatting](https://github.com/oxc-project/oxc/blob/main/apps/oxfmt/DIVERGENCES.md)
 
 ## Features
