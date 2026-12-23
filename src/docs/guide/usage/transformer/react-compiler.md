@@ -1,12 +1,8 @@
 # React Compiler
 
-Oxc has experimental support for the [React Compiler](https://react.dev/learn/react-compiler), which automatically memoizes React components and hooks.
+Oxc's support for the [React Compiler](https://react.dev/learn/react-compiler) is ready for production use. The compiler automatically memoizes React components and hooks.
 
-::: warning
-This feature is experimental and under active development. Options and behaviour may change.
-:::
-
-Under the hood, Oxc integrates the [Rust port of the React Compiler](https://github.com/facebook/react/pull/36173) rather than the Babel-based `babel-plugin-react-compiler`. Oxc [vendors and maintains the compiler in-tree](https://github.com/oxc-project/oxc/tree/main/crates/oxc_react_compiler), allowing it to operate directly on Oxc's AST.
+Oxc uses the [Rust port of the React Compiler](https://github.com/react/react/pull/36173), which runs directly on Oxc's AST. The port has moved to the React organization on GitHub at [react/compiler](https://github.com/react/compiler).
 
 ## General Usage
 
@@ -47,4 +43,4 @@ This is why Oxc runs the React Compiler before its own JSX transform.
 
 Code that breaks the [Rules of React](https://react.dev/reference/rules) is also skipped rather than optimized — for example interior mutability, or libraries built on observable mutation such as MobX's `observer()`.
 
-To find that code, Oxlint has experimental [React Compiler-powered rules](/blog/2026-08-18-react-compiler-support#oxlint) that run the same analysis in lint-only mode and report specific categories of violations.
+To find that code, Oxlint provides [React Compiler-powered rules](/blog/2026-08-18-react-compiler-support#oxlint) that run the same analysis in lint-only mode and report specific categories of violations.
