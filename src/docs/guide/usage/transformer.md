@@ -69,7 +69,7 @@ Rust usage example can be found [here](https://github.com/oxc-project/oxc/blob/m
 
 ### [`oxc-transform-react`](https://npmx.dev/package/oxc-transform-react)
 
-A React-focused transform pipeline that combines the experimental React Compiler, TypeScript syntax removal, JSX transformation, and React Fast Refresh.
+A React-focused transform pipeline that combines React Compiler, TypeScript syntax removal, JSX transformation, and React Fast Refresh.
 
 ### [`oxc-transform-relay`](https://npmx.dev/oxc-transform-relay)
 
