@@ -159,7 +159,7 @@ oxlint --type-aware --type-check
 
 As in `tsc`, `experimentalDecorators` in `tsconfig.json` selects the decorator semantics:
 
-- By default, decorators are standard (TC39) decorators.
+- By default, decorators are standard (TC39) decorators. They require `oxc-node` 1.2.0 or later.
 - With `experimentalDecorators` enabled, decorators are legacy decorators. The runner also emits decorator metadata when `emitDecoratorMetadata` is enabled. For JavaScript files, enable `allowJs` as well.
 
 Standard decorators cannot decorate parameters. Enable `experimentalDecorators` for frameworks that rely on parameter decorators, such as NestJS.
