@@ -136,7 +136,7 @@ The runner compiles TypeScript with Oxc's transformer instead of erasing types, 
 - `enum` and `const enum` declarations.
 - `namespace` declarations that contain values.
 - Constructor parameter properties, such as `constructor(private name: string)`.
-- Legacy decorators, when `experimentalDecorators` is enabled in `tsconfig.json`. The runner also emits decorator metadata when `emitDecoratorMetadata` is enabled.
+- [Decorators](#decorators) and `accessor` fields.
 - `import x = require()` and `export =` in CommonJS files.
 - JSX and TSX.
 
@@ -147,13 +147,20 @@ The runner transforms each file on its own, without type information, so it has 
 
 Enable `isolatedModules` or `verbatimModuleSyntax` in `tsconfig.json` so that type checking reports these cases.
 
-The runner does not support standard (TC39) decorators yet. Without `experimentalDecorators`, it reports an error for any decorator.
-
 The runner does not type-check your program. Use [Oxlint's type checking](./linter/type-aware#type-checking-diagnostics) to report TypeScript errors:
 
 ```sh
 oxlint --type-aware --type-check
 ```
+
+### Decorators
+
+As in `tsc`, `experimentalDecorators` in `tsconfig.json` selects the decorator semantics:
+
+- By default, decorators are standard (TC39) decorators.
+- With `experimentalDecorators` enabled, decorators are legacy decorators. The runner also emits decorator metadata when `emitDecoratorMetadata` is enabled. For JavaScript files, enable `allowJs` as well.
+
+Standard decorators cannot decorate parameters. Enable `experimentalDecorators` for frameworks that rely on parameter decorators, such as NestJS.
 
 ## Links
 
