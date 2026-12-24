@@ -121,7 +121,9 @@ Module format is inferred from the file extension, the nearest `package.json`, a
 
 ## TypeScript configuration
 
-The runner reads `tsconfig.json` from the current working directory. Set `OXC_TSCONFIG_PATH` or `TS_NODE_PROJECT` to use a different file:
+For each file, the runner uses the nearest `tsconfig.json` in the file's parent directories that includes it. If no `tsconfig.json` includes the file, the runner uses the default options.
+
+Set `OXC_TSCONFIG_PATH` or `TS_NODE_PROJECT` to use one config for every file instead:
 
 ```sh
 OXC_TSCONFIG_PATH=./config/tsconfig.dev.json oxnode ./src/index.ts
