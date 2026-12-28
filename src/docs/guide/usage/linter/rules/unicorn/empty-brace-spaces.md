@@ -32,7 +32,7 @@ makes the code easier to understand and maintain.
 
 ### Examples
 
-<!-- prettier-ignore-start -->
+<!-- oxfmt-ignore-start -->
 Examples of **incorrect** code for this rule:
 ```javascript
 const a = {  };
@@ -40,7 +40,7 @@ class A {
 }
 ```
 
-<!-- prettier-ignore-end -->
+<!-- oxfmt-ignore-end -->
 
 Examples of **correct** code for this rule:
 

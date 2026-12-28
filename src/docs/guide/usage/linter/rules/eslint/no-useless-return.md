@@ -5,7 +5,7 @@ category: "Pedantic"
 version: "1.32.0"
 default: false
 type_aware: false
-fix: "pending"
+fix: "conditional_suggestion"
 upstream: "https://eslint.org/docs/latest/rules/no-useless-return"
 ---
 

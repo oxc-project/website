@@ -71,6 +71,14 @@ function handleFoo4() {
 
 ## Configuration
 
+### checkConstructorCallCallbacks
+
+type: `boolean`
+
+default: `false`
+
+Count callbacks passed to constructors such as `new Promise(callback)`.
+
 ### max
 
 type: `integer`

@@ -33,16 +33,21 @@ developer intended. This can lead to bugs that are difficult to track down.
 ### Examples
 
 Examples of **incorrect** code for this rule:
-
+<!-- oxfmt-ignore-start -->
 ```js
-var a = b(x || y).doSomething();
+var a = b
+(x || y).doSomething()
 
-var a = b[(a, b, c)].forEach(doSomething);
+var a = b
+[a, b, c].forEach(doSomething)
 
-let x = (function () {})`hello`;
+let x = function() {}
+ `hello`
 
-foo / bar / g.test(baz);
+	foo
+	/bar/g.test(baz)
 ```
+<!-- oxfmt-ignore-end -->
 
 Examples of **correct** code for this rule:
 

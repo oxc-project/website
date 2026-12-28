@@ -5,7 +5,7 @@ category: "Style"
 version: "0.0.18"
 default: false
 type_aware: false
-fix: "fixable_suggestion"
+fix: "conditional_suggestion"
 upstream: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-includes.md"
 ---
 
@@ -20,8 +20,8 @@ const source = `https://github.com/oxc-project/oxc/blob/${ data }/crates/oxc_lin
 
 ### What it does
 
-Prefer `includes()` over `indexOf()` when checking for existence/non-existence.
-All built-ins have `.includes()` in addition to `.indexOf()`.
+Prefer `includes()` over `indexOf()` or `some()` for membership checks.
+This includes `some()` callbacks that compare an element to a value using `===`.
 
 ### Why is this bad?
 
@@ -34,6 +34,7 @@ Examples of **incorrect** code for this rule:
 ```javascript
 if (str.indexOf("foo") !== -1) {
 }
+array.some((x) => x === "foo");
 ```
 
 Examples of **correct** code for this rule:
@@ -41,6 +42,7 @@ Examples of **correct** code for this rule:
 ```javascript
 if (str.includes("foo")) {
 }
+array.includes("foo");
 ```
 
 ## How to use
