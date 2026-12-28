@@ -40,13 +40,16 @@ var foo = "a" + "b" + "c";
 ```
 
 Examples of **correct** code for this rule:
-
+<!-- oxfmt-ignore-start -->
 ```javascript
-var foo = "a" + bar;
+var foo = 'a' + bar;
 
 // When the string concatenation is multiline
-var foo = "a" + "b" + "c";
+var foo = 'a'
+    + 'b'
+    + 'c';
 ```
+<!-- oxfmt-ignore-end -->
 
 ## How to use
 

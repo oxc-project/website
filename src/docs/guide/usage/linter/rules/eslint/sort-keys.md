@@ -75,6 +75,14 @@ default: `true`
 
 Whether the sort comparison is case-sensitive (A < a when true).
 
+#### ignoreComputedKeys
+
+type: `boolean`
+
+default: `false`
+
+Ignore computed keys and sort the groups on either side independently.
+
 #### minKeys
 
 type: `integer`

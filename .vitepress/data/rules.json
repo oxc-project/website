@@ -1677,7 +1677,7 @@
     "category": "pedantic",
     "version": "1.32.0",
     "type_aware": false,
-    "fix": "pending",
+    "fix": "conditional_suggestion",
     "default": false,
     "recommended": false,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-useless-return.html"
@@ -1732,7 +1732,7 @@
     "category": "style",
     "version": "1.59.0",
     "type_aware": false,
-    "fix": "fixable_fix",
+    "fix": "conditional_fix",
     "default": false,
     "recommended": false,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/eslint/object-shorthand.html"
@@ -7936,7 +7936,7 @@
     "category": "style",
     "version": "0.0.18",
     "type_aware": false,
-    "fix": "fixable_suggestion",
+    "fix": "conditional_suggestion",
     "default": false,
     "recommended": true,
     "docs_url": "https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-includes.html"
