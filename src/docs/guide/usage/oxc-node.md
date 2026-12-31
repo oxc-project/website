@@ -121,13 +121,48 @@ Module format is inferred from the file extension, the nearest `package.json`, a
 
 ## TypeScript configuration
 
-The runner reads `tsconfig.json` from the current working directory. Set `OXC_TSCONFIG_PATH` or `TS_NODE_PROJECT` to use a different file:
+For each file, the runner uses the nearest `tsconfig.json` in the file's parent directories that includes it. If no `tsconfig.json` includes the file, the runner uses the default options.
+
+Set `OXC_TSCONFIG_PATH` or `TS_NODE_PROJECT` to use one config for every file instead:
 
 ```sh
 OXC_TSCONFIG_PATH=./config/tsconfig.dev.json oxnode ./src/index.ts
 ```
 
-The transformer uses relevant compiler options for module format, JSX, decorators, class fields, and rewriting relative import extensions. TypeScript types are stripped during transformation; the runner does not type-check your program.
+The transformer uses relevant compiler options for module format, JSX, decorators, class fields, and rewriting relative import extensions.
+
+## TypeScript support
+
+The runner compiles TypeScript with Oxc's transformer instead of erasing types, so it supports syntax that Node.js's built-in type stripping rejects:
+
+- `enum` and `const enum` declarations.
+- `namespace` declarations that contain values.
+- Constructor parameter properties, such as `constructor(private name: string)`.
+- [Decorators](#decorators) and `accessor` fields.
+- `import x = require()` and `export =` in CommonJS files.
+- JSX and TSX.
+
+The runner transforms each file on its own, without type information, so it has the same restrictions as TypeScript's [`isolatedModules`](https://www.typescriptlang.org/tsconfig/#isolatedModules) option:
+
+- Re-export types with `export type`. In an ES module, `export { SomeInterface } from "./types"` fails at runtime because the runner cannot tell that `SomeInterface` is a type.
+- Ambient `declare const enum` declarations from `.d.ts` files have no runtime value.
+
+Enable `isolatedModules` or `verbatimModuleSyntax` in `tsconfig.json` so that type checking reports these cases.
+
+The runner does not type-check your program. Use [Oxlint's type checking](./linter/type-aware#type-checking-diagnostics) to report TypeScript errors:
+
+```sh
+oxlint --type-aware --type-check
+```
+
+### Decorators
+
+As in `tsc`, `experimentalDecorators` in `tsconfig.json` selects the decorator semantics:
+
+- By default, decorators are standard (TC39) decorators. They require `oxc-node` 1.2.0 or later.
+- With `experimentalDecorators` enabled, decorators are legacy decorators. The runner also emits decorator metadata when `emitDecoratorMetadata` is enabled. For JavaScript files, enable `allowJs` as well.
+
+Standard decorators cannot decorate parameters. Enable `experimentalDecorators` for frameworks that rely on parameter decorators, such as NestJS.
 
 ## Links
 
