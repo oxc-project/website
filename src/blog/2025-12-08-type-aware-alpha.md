@@ -29,9 +29,9 @@ Type-aware linting enables powerful rules like `no-floating-promises`, `no-misus
 
 - [Quick Start](#quick-start) - Get started with type-aware linting in minutes
 - [Performance](#performance) - See how much faster type-aware linting is compared to ESLint
-- [What's new since the technical preview](#what-s-new-since-the-technical-preview) - New features and improvements
+- [What's new since the technical preview](#whats-new-since-the-technical-preview) - New features and improvements
 - [Technical details](#technical-details) - How type-aware linting works under the hood
-- [What's next](#what-s-next) - Upcoming improvements for the beta release
+- [What's next](#whats-next) - Upcoming improvements for the beta release
 
 ## Quick Start
 
