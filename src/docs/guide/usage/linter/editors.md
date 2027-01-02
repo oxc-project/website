@@ -16,6 +16,7 @@ See [Quickstart](./quickstart) to install Oxlint.
 - [Zed](#zed)
 - [JetBrains](#jetbrains)
 - [Neovim](#neovim)
+- [Helix](#helix)
 - [Other editors](#other-editors)
 
 ## VS Code
@@ -137,9 +138,43 @@ vim.lsp.enable('oxlint')
 
 - [oxc-project/coc-oxc](https://github.com/oxc-project/coc-oxc)
 
+## Helix
+
+Add Oxlint to `languages.toml` in your Helix configuration directory (`~/.config/helix/languages.toml` on Linux and macOS):
+
+```toml [languages.toml]
+[language-server.oxlint]
+command = "npx"
+args = ["oxlint", "--lsp"]
+
+[[language]]
+name = "javascript"
+language-servers = ["typescript-language-server", "oxlint"]
+
+[[language]]
+name = "jsx"
+language-servers = ["typescript-language-server", "oxlint"]
+
+[[language]]
+name = "typescript"
+language-servers = ["typescript-language-server", "oxlint"]
+
+[[language]]
+name = "tsx"
+language-servers = ["typescript-language-server", "oxlint"]
+```
+
+`language-servers` replaces Helix's default list. Keep `typescript-language-server`, the default for these languages, in the list so that features such as go-to-definition and hover continue to work.
+
+`npx` runs the `oxlint` installed in your project. If the project has none, `npx` downloads `oxlint` from the npm registry and runs that instead, so install it locally to control the version.
+
+### Reference
+
+- [Helix: Languages](https://docs.helix-editor.com/languages.html)
+
 ## Other editors
 
-For editors with LSP support (Emacs, Helix, Sublime), you can use `oxlint --lsp` as your language server.
+For editors with LSP support (Emacs, Sublime), you can use `oxlint --lsp` as your language server.
 To configure it, refer to the [LSP configuration reference](./lsp-config-reference.md) for the supported options.
 
 ## Reference
