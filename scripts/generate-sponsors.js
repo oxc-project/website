@@ -23,6 +23,23 @@ function getSponsorTier(monthlyDollars) {
   return "backers";
 }
 
+// Backers are shown at 40x40 px (w-10 h-10 in the theme's Sponsors.vue), but the
+// avatar URLs point at 460-512 px originals of up to ~700 KB. Ask the image hosts
+// for a 96 px version, which stays sharp on 2x screens.
+const BACKER_AVATAR_SIZE = 96;
+
+function resizeAvatar(url, size) {
+  if (url.startsWith("https://images.opencollective.com/")) {
+    return url.replace(/\/(avatar|logo)\/\d+\.png$/, `/$1/${size}.png`);
+  }
+  if (url.startsWith("https://avatars.githubusercontent.com/")) {
+    const resized = new URL(url);
+    resized.searchParams.set("s", String(size));
+    return resized.toString();
+  }
+  return url;
+}
+
 function createSponsorItem(entry) {
   const sponsor = entry.sponsor;
   const name = sponsor.name || sponsor.login;
@@ -78,7 +95,10 @@ if (tiers.backers.length > 0) {
   output.push({
     tier: "Backers",
     size: "avatar",
-    items: tiers.backers,
+    items: tiers.backers.map((item) => ({
+      ...item,
+      img: resizeAvatar(item.img, BACKER_AVATAR_SIZE),
+    })),
   });
 }
 
