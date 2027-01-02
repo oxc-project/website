@@ -30,7 +30,9 @@ const BACKER_AVATAR_SIZE = 96;
 
 function resizeAvatar(url, size) {
   if (url.startsWith("https://images.opencollective.com/")) {
-    return url.replace(/\/(avatar|logo)\/\d+\.png$/, `/$1/${size}.png`);
+    const resized = new URL(url);
+    resized.pathname = resized.pathname.replace(/\/(avatar|logo)\/\d+\.png$/, `/$1/${size}.png`);
+    return resized.toString();
   }
   if (url.startsWith("https://avatars.githubusercontent.com/")) {
     const resized = new URL(url);
