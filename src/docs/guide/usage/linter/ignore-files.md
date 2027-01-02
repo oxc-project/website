@@ -20,6 +20,11 @@ Oxlint automatically ignores:
 
 Hidden files are not automatically ignored.
 
+Oxlint does not skip `node_modules` by itself. Without a matching `.gitignore` entry, it also lints your dependencies. To exclude them, do one of the following:
+
+- Add `node_modules` to `.gitignore`.
+- Add `"ignorePatterns": ["**/node_modules/**"]` to your config file. The leading `**/` also matches nested `node_modules` directories, such as those in monorepo packages. A directory with its own [nested config](./nested-config) uses that config's `ignorePatterns` instead.
+
 `.gitignore` scopes file discovery. An explicitly named file is still linted even if it is matched by `.gitignore`, while an explicitly named ignored directory is skipped because its contents would need to be discovered. To lint it, use [`--no-ignore=vcs`](#disable-ignoring).
 
 ## `ignorePatterns`
@@ -120,7 +125,7 @@ See [`--no-ignore`](./cli#ignore-files) for every kind.
 The [default ignores](#default-ignores) of `.git` directories and minified files still apply.
 
 > [!WARNING]
-> Oxlint does not skip `node_modules` by itself, it is usually excluded by `.gitignore`.
-> So `--no-ignore` and `--no-ignore=vcs` also lint `node_modules`.
+> Oxlint does not skip `node_modules` [by itself](#default-ignores), it is usually excluded by `.gitignore`.
+> So `--no-ignore` also lints `node_modules`, and so does `--no-ignore=vcs` unless `ignorePatterns` excludes it.
 
 Before Oxlint v1.98.0, bare `--no-ignore` disabled only `cli`. Use `--no-ignore=cli` to keep that behavior.
