@@ -7,6 +7,9 @@ search: false
 Most options are the same as Prettier's options, but not all of them.
 In addition, some options are our own extensions.
 
+`Languages` is about the code, wherever it is written:
+e.g. JS includes `<script>` in Vue and code blocks in Markdown.
+
 ## arrowParens
 
 type: `"always" | "avoid"`
@@ -58,16 +61,16 @@ The language to format matched files as, named by its Shiki id (as in Markdown c
 
 type: `object | boolean`
 
-Options for `prettier-plugin-astro`.
+Options for Astro files, which are always formatted.
+`false` does not skip them, use `ignorePatterns` instead.
 
-Pass `true` or an object to enable `.astro` file formatting, `false` to disable (handy in overrides).
-Setting `true` resets to defaults, dropping options inherited from a parent scope.
+An object, even an empty one, also enables ` ```astro ` code blocks in MDX, which Oxfmt formats through `prettier-plugin-astro`.
 
-NOTE: `prettier-plugin-astro` requires the `@astrojs/compiler-rs` package at runtime.
+NOTE: For MDX, `prettier-plugin-astro` requires the `@astrojs/compiler-rs` package at runtime.
 Oxfmt does NOT bundle it, so install it in your project, otherwise formatting fails.
 
-- Languages: Astro
-- Default: Disabled
+- Languages: Astro, MDX
+- Default: Astro files formatted with the defaults below, MDX code blocks disabled
 
 ### astro.allowShorthand
 
@@ -83,7 +86,8 @@ When unset, the form that was written stays as-is.
 type: `"jsx" | "html" | "none"`
 
 Mirror of Astro's `compressHTML` config.
-Tells the formatter which whitespace the compiler will collapse.
+Tells the formatter which whitespace the compiler will collapse, and so how the template lays out:
+`"jsx"` as JSX (as `prettier-plugin-astro` prints it), `"html"` and `"none"` as HTML.
 
 - Default: `"jsx"`
 
@@ -129,10 +133,11 @@ For example:
 With `"off"`, these parts are kept as-is.
 
 NOTE: Some languages behave differently.
-For Svelte, formatting fails with `"off"`, a limitation of `prettier-plugin-svelte`.
-For Astro, the frontmatter is still formatted, but by Prettier instead of Oxfmt (use `astro.skipFrontmatter` to keep it as-is).
+For Svelte, `{}` expressions and block heads are Svelte's own syntax and are still formatted; `<script>` and `<style>` are kept as-is.
+For Astro, the frontmatter and `{}` expressions are Astro's own language and are still formatted
+(use `astro.skipFrontmatter` to keep the frontmatter as-is); `<script>` and `<style>` are kept as-is.
 
-- Languages: JS, JSX, TS, TSX, CSS, SCSS, Less, HTML, Vue, Angular, Svelte, Astro, Markdown, MDX
+- Languages: JS, JSX, TS, TSX, CSS, SCSS, Less, HTML, Vue, Angular, MJML, Handlebars, Svelte, Astro, Markdown, MDX
 - Default: `"auto"`
 
 ## endOfLine
@@ -163,7 +168,11 @@ type: `"css" | "strict" | "ignore"`
 
 Specify the global whitespace sensitivity.
 
-- Languages: HTML, Angular, Vue, Handlebars, Svelte
+For Astro, it applies in every `astro.compressHTML` mode.
+Under `"jsx"`, where whitespace with a line break renders nothing, `"ignore"` can drop a rendered space:
+`<p>a <i>x</i> b</p>` prints `a<i>x</i>b`.
+
+- Languages: HTML, Angular, Vue, MJML, Handlebars, Svelte, Astro
 - Default: `"css"`
 
 ## ignorePatterns
@@ -305,7 +314,9 @@ type: `boolean`
 
 Use single quotes instead of double quotes in JSX.
 
-- Languages: JSX, TSX
+For Astro, it applies to the template under `astro.compressHTML: "jsx"`, laid out as JSX.
+
+- Languages: JSX, TSX, Astro
 - Default: `false`
 
 ## objectWrap
@@ -326,6 +337,9 @@ type: `array`
 
 File-specific overrides.
 When a file matches multiple overrides, the later override takes precedence (array order matters).
+
+Embedded code uses the options of the file that contains it:
+e.g. an override for `*.css` does not apply to `<style>` in Vue.
 
 - Default: `[]`
 
@@ -391,7 +405,7 @@ type: `"as-needed" | "consistent" | "preserve"`
 
 Change when properties in objects are quoted.
 
-- Languages: JS, JSX, TS, TSX
+- Languages: JS, JSX, TS, TSX, JSON5
 - Default: `"as-needed"`
 
 ## semi
@@ -420,7 +434,7 @@ Use single quotes instead of double quotes.
 
 For JSX, you can set the `jsxSingleQuote` option.
 
-- Languages: JS, JSX, TS, TSX, CSS, Less, SCSS, Markdown, MDX, YAML, Handlebars, Svelte, Astro
+- Languages: JS, JSX, TS, TSX, JSON5, CSS, Less, SCSS, Markdown, MDX, YAML, Handlebars
 - Default: `false`
 - Overrides `.editorconfig.quote_type`
 
@@ -725,16 +739,16 @@ NOTE: Paths are resolved relative to the Oxfmt configuration file.
 
 type: `object | boolean`
 
-Options for `prettier-plugin-svelte`.
+Options for Svelte files, which are always formatted.
+`false` does not skip them, use `ignorePatterns` instead.
 
-Pass `true` or an object to enable `.svelte` file formatting, `false` to disable (handy in overrides).
-Setting `true` resets to defaults, dropping options inherited from a parent scope.
+An object, even an empty one, also enables ` ```svelte ` code blocks in MDX, which Oxfmt formats through `prettier-plugin-svelte`.
 
-NOTE: `prettier-plugin-svelte` requires the `svelte` package (`svelte/compiler`) at runtime.
+NOTE: For MDX, `prettier-plugin-svelte` requires the `svelte` package (`svelte/compiler`) at runtime.
 Oxfmt does NOT bundle it, so install it in your project, otherwise formatting fails.
 
-- Languages: Svelte
-- Default: Disabled
+- Languages: Svelte, MDX
+- Default: Svelte files formatted with the defaults below, MDX code blocks disabled
 
 ### svelte.allowShorthand
 
@@ -754,11 +768,11 @@ Whether to indent code inside `<script>` and `<style>` tags.
 
 ### svelte.sortOrder
 
-type: `string`
+type: `"options-scripts-markup-styles" | "options-scripts-styles-markup" | "options-markup-styles-scripts" | "options-markup-scripts-styles" | "options-styles-markup-scripts" | "options-styles-scripts-markup" | "scripts-options-markup-styles" | "scripts-options-styles-markup" | "markup-options-styles-scripts" | "markup-options-scripts-styles" | "styles-options-markup-scripts" | "styles-options-scripts-markup" | "scripts-markup-options-styles" | "scripts-styles-options-markup" | "markup-styles-options-scripts" | "markup-scripts-options-styles" | "styles-markup-options-scripts" | "styles-scripts-options-markup" | "scripts-markup-styles-options" | "scripts-styles-markup-options" | "markup-styles-scripts-options" | "markup-scripts-styles-options" | "styles-markup-scripts-options" | "styles-scripts-markup-options" | "none"`
 
-The order in which Svelte component sections are printed.
-Join `options`, `scripts`, `markup`, `styles` with `-` in the desired order,
-or use `none` to keep the original order.
+The order in which Svelte component sections are printed:
+`options`, `scripts`, `markup` and `styles` joined with `-` in the desired order,
+or `none` to keep the original order.
 
 - Default: `"options-scripts-markup-styles"`
 
@@ -780,7 +794,7 @@ Print trailing commas wherever possible in multi-line comma-separated syntactic 
 
 A single-line array, for example, never gets trailing commas.
 
-- Languages: JS, JSX, TS, TSX, JSONC, JSON5, TOML, CSS, Less, SCSS, YAML
+- Languages: JS, JSX, TS, TSX, JSONC, JSON5, TOML, SCSS, YAML
 - Default: `"all"`
 
 ## useTabs

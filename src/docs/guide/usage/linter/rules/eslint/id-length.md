@@ -74,58 +74,41 @@ const { prop: a } = {};
 ```
 
 Examples of **correct** code for this rule:
-
+<!-- oxfmt-ignore-start -->
 ```js
-/* id-length: "error" */ // default is minimum 2-chars ({ "min": 2 })
+/* id-length: "error" */     // default is minimum 2-chars ({ "min": 2 })
 
 const num = 5;
-function _f() {
-  return 42;
-}
-function _func() {
-  return 42;
-}
+function _f() { return 42; }
+function _func() { return 42; }
 obj.el = document.body;
-const foo = function (evt) {
-  /* do stuff */
-};
+const foo = function (evt) { /* do stuff */ };
 try {
-  dangerousStuff();
+    dangerousStuff();
 } catch (error) {
-  // ignore as many do
+    // ignore as many do
 }
 const myObj = { apple: 1 };
-(num) => {
-  num * num;
-};
-function bar(num = 0) {}
-class MyClass {}
-class Foo {
-  method() {}
-}
-class Bar {
-  #method() {}
-}
-class Baz {
-  field = 1;
-}
-class Qux {
-  #field = 1;
-}
-function baz(...args) {}
-function qux([longName]) {}
+(num) => { num * num };
+function bar(num = 0) { }
+class MyClass { }
+class Foo { method() {} }
+class Bar { #method() {} }
+class Baz { field = 1 }
+class Qux { #field = 1 }
+function baz(...args) { }
+function qux([longName]) { }
 const { prop } = {};
-const {
-  prop: [name],
-} = {};
+const { prop: [name] } = {};
 const [longName] = arr;
-function foobar({ prop }) {}
-function foobaz({ a: prop }) {}
+function foobar({ prop }) { }
+function foobaz({ a: prop }) { }
 const { a: property } = {};
 ({ prop: obj.longName } = {});
-const data = { x: 1 }; // excused because of quotes
-data["y"] = 3; // excused because of calculated property access
+const data = { "x": 1 };  // excused because of quotes
+data["y"] = 3;  // excused because of calculated property access
 ```
+<!-- oxfmt-ignore-end -->
 
 ## Configuration
 

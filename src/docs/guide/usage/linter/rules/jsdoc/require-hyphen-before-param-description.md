@@ -2,7 +2,7 @@
 title: "jsdoc/require-hyphen-before-param-description | Oxlint"
 rule: "jsdoc/require-hyphen-before-param-description"
 category: "Style"
-version: "next"
+version: "1.97.0"
 default: false
 type_aware: false
 fix: "fixable_fix"
@@ -69,7 +69,7 @@ Map tag names to `"always"` or `"never"`. Use `"*"` as a fallback for other tags
 
 ## Version
 
-This rule was added in vnext.
+This rule was added in v1.97.0.
 
 ## References
 

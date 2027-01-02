@@ -1,5 +1,6 @@
 ---
 title: React Compiler Support
+date: 2026-08-18
 outline: deep
 authors:
   - boshen

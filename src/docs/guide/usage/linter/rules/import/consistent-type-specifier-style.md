@@ -5,7 +5,7 @@ category: "Style"
 version: "0.16.11"
 default: false
 type_aware: false
-fix: "conditional_fix"
+fix: "conditional_safe_fix_or_suggestion"
 upstream: "https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/consistent-type-specifier-style.md"
 ---
 

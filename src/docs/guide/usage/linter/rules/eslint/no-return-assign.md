@@ -31,13 +31,12 @@ Because of this ambiguity, it’s considered a best practice to not use assignme
 ### Examples
 
 Examples of **incorrect** code for this rule:
-
+<!-- oxfmt-ignore-start -->
 ```js
-() => (a = b);
-function x() {
-  return (a = b);
-}
+() => a = b;
+function x() { return a = b; }
 ```
+<!-- oxfmt-ignore-end -->
 
 Examples of **correct** code for this rule:
 

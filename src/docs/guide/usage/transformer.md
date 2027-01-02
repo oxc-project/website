@@ -8,7 +8,7 @@ Oxc's transform pipelines run their supported features in a fixed order, regardl
 
 1. **[React Compiler](./transformer/react-compiler)** — runs first, on the original source.
 2. **[TypeScript](./transformer/typescript)** — type stripping.
-3. **[Decorators](./transformer/typescript#decorators)**.
+3. **[Decorators](./transformer/lowering#decorators)** — standard decorators, or [legacy decorators](./transformer/typescript#decorators) with `decorator.legacy`.
 4. **[Plugins](./transformer/plugins)** — e.g. styled-components.
 5. **[React Refresh](./transformer/jsx#react-refresh)** — component instrumentation, runs just before the JSX transform.
 6. **[JSX](./transformer/jsx)** — JSX to JavaScript.
@@ -69,7 +69,7 @@ Rust usage example can be found [here](https://github.com/oxc-project/oxc/blob/m
 
 ### [`oxc-transform-react`](https://npmx.dev/package/oxc-transform-react)
 
-A React-focused transform pipeline that combines the experimental React Compiler, TypeScript syntax removal, JSX transformation, and React Fast Refresh.
+A React-focused transform pipeline that combines React Compiler, TypeScript syntax removal, JSX transformation, and React Fast Refresh.
 
 ### [`oxc-transform-relay`](https://npmx.dev/oxc-transform-relay)
 

@@ -53,7 +53,7 @@ The hook applies safe lint fixes and formats the edited file. Unsupported files 
 Points that coding agents often get wrong:
 
 - Let Oxfmt own the formatting: do not hand-format files or run Prettier on them as well
-- Some output intentionally differs from Prettier; do not revert a difference listed in [Known divergences](./formatter/migrate-from-prettier#known-divergences)
+- Some output intentionally differs from Prettier; do not revert a difference listed in [All divergences](./formatter/beyond-prettier#all-divergences)
 - `oxfmt` rewrites files in place by default; run `oxfmt --check` to verify without writing
 - Set options in the [config file](./formatter/config) (`.oxfmtrc.json`, `.oxfmtrc.jsonc`, or `oxfmt.config.ts`), not as CLI flags: options like `--no-semi` are not supported, and `.prettierrc` is not read
 - Quote glob patterns, e.g. `oxfmt "src/**/*.ts"`, so the shell does not expand them

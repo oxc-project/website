@@ -54,6 +54,27 @@ try {
 
 This rule accepts a configuration object with the following properties:
 
+### errorClassNames
+
+type: `array`
+
+default: `[]`
+
+Additional error classes to check. A name alone uses the second argument for options.
+Use an object with a one-based `argumentPosition` to choose another argument.
+
+#### errorClassNames[n]
+
+type: `object | string`
+
+##### errorClassNames[n].argumentPosition
+
+type: `integer`
+
+##### errorClassNames[n].name
+
+type: `string`
+
 ### requireCatchParameter
 
 type: `boolean`

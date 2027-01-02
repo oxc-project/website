@@ -1,5 +1,6 @@
 ---
 title: Oxlint v1.0 Stable
+date: 2025-06-10
 outline: deep
 authors:
   - boshen

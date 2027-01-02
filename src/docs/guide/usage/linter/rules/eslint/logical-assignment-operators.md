@@ -46,16 +46,17 @@ a = a ?? b ?? c;
 ```
 
 Examples of **correct** code for this rule with the default `always` option:
-
+<!-- oxfmt-ignore-start -->
 ```js
-a = b;
-a += b;
-a ||= b;
-a = b || c;
-a || (b = c);
-if (a) a = b;
-a = a || b || c;
+a = b
+a += b
+a ||= b
+a = b || c
+a || (b = c)
+if (a) a = b
+a = (a || b) || c
 ```
+<!-- oxfmt-ignore-end -->
 
 Examples of **incorrect** code for this rule with the `never` option:
 

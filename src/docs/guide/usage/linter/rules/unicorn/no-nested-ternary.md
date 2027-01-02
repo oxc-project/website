@@ -31,18 +31,18 @@ Nesting ternary expressions can make code more difficult to understand.
 ### Examples
 
 Examples of **incorrect** code for this rule:
-
+<!-- oxfmt-ignore-start -->
 ```javascript
-const foo = i > 5 ? (i < 100 ? true : false) : true;
-const foo = i > 5 ? true : i < 100 ? true : i < 1000 ? true : false;
+const foo = i > 5 ? i < 100 ? true : false : true;
+const foo = i > 5 ? true : (i < 100 ? true : (i < 1000 ? true : false));
 ```
 
 Examples of **correct** code for this rule:
-
 ```javascript
 const foo = i > 5 ? (i < 100 ? true : false) : true;
-const foo = i > 5 ? (i < 100 ? true : false) : i < 100 ? true : false;
+const foo = i > 5 ? (i < 100 ? true : false) : (i < 100 ? true : false);
 ```
+<!-- oxfmt-ignore-end -->
 
 ## How to use
 

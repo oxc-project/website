@@ -31,7 +31,7 @@ lower case, it can be hard to differentiate between them.
 
 Examples of **incorrect** code for this rule:
 
-<!-- prettier-ignore-start -->
+<!-- oxfmt-ignore-start -->
 ```javascript
 const foo = 0XFF;
 const foo = 0xff;
@@ -55,7 +55,7 @@ const foo = 0o76;
 const foo = 0xFFn;
 const foo = 2e+5;
 ```
-<!-- prettier-ignore-end -->
+<!-- oxfmt-ignore-end -->
 
 ## How to use
 

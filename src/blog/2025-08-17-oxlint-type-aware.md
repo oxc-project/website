@@ -1,5 +1,6 @@
 ---
 title: Oxlint Type-Aware Preview
+date: 2025-08-17
 outline: deep
 authors:
   - boshen

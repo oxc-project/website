@@ -20,7 +20,7 @@ Oxlint automatically ignores:
 
 Hidden files are not automatically ignored.
 
-`.gitignore` scopes file discovery. An explicitly named file is still linted even if it is matched by `.gitignore`, while an explicitly named ignored directory is skipped because its contents would need to be discovered.
+`.gitignore` scopes file discovery. An explicitly named file is still linted even if it is matched by `.gitignore`, while an explicitly named ignored directory is skipped because its contents would need to be discovered. To lint it, use [`--no-ignore=vcs`](#disable-ignoring).
 
 ## `ignorePatterns`
 
@@ -102,10 +102,25 @@ This keeps traversal possible while still ignoring almost everything.
 
 ## Disable ignoring
 
-To disable `.eslintignore`, `--ignore-path`, and `--ignore-pattern`, use `--no-ignore`:
+To disable every ignore source, use `--no-ignore`:
 
 ```bash
 oxlint --no-ignore
 ```
 
-This does not disable `ignorePatterns` from the Oxlint config or `.gitignore` filtering during directory discovery.
+To disable only some of them, pass a comma-separated list of kinds, such as `vcs` for `.gitignore`:
+
+```bash
+# Lint gitignored files, such as build output
+oxlint --no-ignore=vcs
+```
+
+See [`--no-ignore`](./cli#ignore-files) for every kind.
+
+The [default ignores](#default-ignores) of `.git` directories and minified files still apply.
+
+> [!WARNING]
+> Oxlint does not skip `node_modules` by itself, it is usually excluded by `.gitignore`.
+> So `--no-ignore` and `--no-ignore=vcs` also lint `node_modules`.
+
+Before Oxlint v1.98.0, bare `--no-ignore` disabled only `cli`. Use `--no-ignore=cli` to keep that behavior.

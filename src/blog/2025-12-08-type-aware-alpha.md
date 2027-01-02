@@ -1,5 +1,6 @@
 ---
 title: Type-Aware Linting Alpha
+date: 2025-12-08
 outline: deep
 authors:
   - cameron

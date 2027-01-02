@@ -1,5 +1,6 @@
 ---
 title: "Oxfmt: Oxc Formatter Alpha"
+date: 2025-12-01
 outline: deep
 authors:
   - boshen
