@@ -438,6 +438,8 @@ export default defineConfig({
 
 :::
 
+To match multiple extensions in `overrides[].files`, use braces as in `**/*.{ts,tsx}`. Oxlint treats `@(ts|tsx)` in `**/*.@(ts|tsx)` as literal text, so that pattern skips both `.ts` and `.tsx` files.
+
 ## Extend shared configs
 
 Use `extends` to inherit from other configuration files.
