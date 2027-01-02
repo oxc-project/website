@@ -1,5 +1,6 @@
 ---
 title: Oxlint JS Plugins Alpha
+date: 2026-03-11
 outline: deep
 authors:
   - overlookmotel

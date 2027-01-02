@@ -1,5 +1,6 @@
 ---
 title: "Inline ignore comments | Oxfmt"
+description: Skip formatting specific code with oxfmt-ignore comments in JS/TS, CSS, HTML, JSON, YAML, and more, including ranges in Markdown and attributes in HTML.
 ---
 
 # Inline ignore comments
@@ -21,7 +22,7 @@ const x = () => { return 2; };
 ```
 <!-- prettier-ignore-end -->
 
-For JS-in-Vue, use `oxfmt-ignore` inside the `<script>` tag:
+For JS in Vue, Svelte, and Astro files, use `oxfmt-ignore` inside the `<script>` tag, or Astro's `---` frontmatter:
 
 <!-- prettier-ignore-start -->
 ```vue
@@ -32,18 +33,52 @@ const a    = 42;
 ```
 <!-- prettier-ignore-end -->
 
-Trailing ignore comments are also supported:
+Other [native](./language-support#native) languages also support `oxfmt-ignore` in their own comment syntax:
+
+- `<!-- oxfmt-ignore -->` for HTML, Vue, Angular, Svelte, and Markdown
+- `<!-- oxfmt-ignore -->` or `{/* oxfmt-ignore */}` for Astro
+- `/* oxfmt-ignore */` for CSS, SCSS, and Less
+- `// oxfmt-ignore` or `/* oxfmt-ignore */` for JSON, JSONC, and JSON5
+- `# oxfmt-ignore` for YAML, GraphQL, and TOML
+
+For [Prettier-backed](./language-support#prettier-backed) files, use `prettier-ignore` comment. See also Prettier's [ignore documentation](https://prettier.io/docs/ignore).
+
+## Ignore a range in Markdown
+
+In Markdown, `<!-- oxfmt-ignore-start -->` and `<!-- oxfmt-ignore-end -->` keep everything between them as written:
 
 <!-- prettier-ignore-start -->
-```js
-const a    = 42; // oxfmt-ignore
+```md
+<!-- oxfmt-ignore-start -->
+| Option | Default |
+|-|-|
+| `semi` | `true` |
+<!-- oxfmt-ignore-end -->
 ```
 <!-- prettier-ignore-end -->
 
-For other files and non-JS parts of Vue files (e.g., `<template>`, `<style>`), use `prettier-ignore` comment. See also Prettier's [ignore documentation](https://prettier.io/docs/ignore#html).
+They work at the top level of the document, and directly inside `:::` container directives.
+Elsewhere, such as in a list item, they are plain HTML comments.
 
-Currently, TOML files do not support ignore comments.
+## Ignore attributes in HTML
+
+For HTML, Vue, Angular, Astro, and Svelte, `<!-- oxfmt-ignore-attribute -->` keeps the attributes of the next element as written.
+The rest of the element, including its children, is still formatted.
+
+To keep only some attributes, list their names after it:
+
+<!-- prettier-ignore-start -->
+```html
+<!-- input -->
+<!-- oxfmt-ignore-attribute class -->
+<div   class="a   b"   style="color:red"></div>
+
+<!-- output -->
+<!-- oxfmt-ignore-attribute class -->
+<div class="a   b" style="color: red"></div>
+```
+<!-- prettier-ignore-end -->
 
 ## Prettier compatibility
 
-- `prettier-ignore` comment is also supported
+- `prettier-ignore` comment is also supported, including the `prettier-ignore-start`, `prettier-ignore-end`, and `prettier-ignore-attribute` forms

@@ -82,7 +82,9 @@ myPromise().then(function () {
   return 4;
 });
 
-myPromise().then(() => throw "err");
+myPromise().then(() => {
+  throw "err";
+});
 myPromise().then(function () {
   throw "err";
 });

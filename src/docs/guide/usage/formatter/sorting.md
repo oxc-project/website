@@ -1,5 +1,6 @@
 ---
 title: "Sorting | Oxfmt"
+description: Sort imports, Tailwind CSS classes, and package.json fields with built-in options.
 ---
 
 # Sorting

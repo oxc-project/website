@@ -5,7 +5,7 @@ category: "Correctness"
 version: "0.0.3"
 default: true
 type_aware: false
-fix: "fixable_fix"
+fix: "fixable_suggestion"
 upstream: "https://eslint.org/docs/latest/rules/no-unsafe-negation"
 ---
 
@@ -35,7 +35,7 @@ as `(!a) in b` instead of `!(a in b)`, which is not the intended logic.
 ### Examples
 
 Examples of **incorrect** code for this rule:
-<!-- prettier-ignore-start -->
+<!-- oxfmt-ignore-start -->
 ```javascript
 if (!key in object) {}
 
@@ -48,7 +48,7 @@ if (!(key in object)) {}
 
 if (!(obj instanceof Ctor)) {}
 ```
-<!-- prettier-ignore-end -->
+<!-- oxfmt-ignore-end -->
 
 ## Configuration
 

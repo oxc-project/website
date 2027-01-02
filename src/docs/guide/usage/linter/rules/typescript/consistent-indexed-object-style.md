@@ -5,7 +5,7 @@ category: "Style"
 version: "0.4.2"
 default: false
 type_aware: false
-fix: "conditional_fix"
+fix: "conditional_safe_fix_or_suggestion"
 upstream: "https://typescript-eslint.io/rules/consistent-indexed-object-style/"
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "Migrate from Prettier | Oxfmt"
+description: Switch from Prettier to Oxfmt, including config migration and known output differences.
 ---
 
 # Migrate from Prettier
@@ -50,7 +51,7 @@ Once installed, run `/migrate-oxfmt` to perform the migration.
 
 ## Before you migrate
 
-Oxfmt is compatible with Prettier v3.8 for many configurations.
+Oxfmt is compatible with Prettier v3.10.1 for many configurations.
 
 Key differences:
 
@@ -60,9 +61,17 @@ Key differences:
 
 See [Unsupported features](/docs/guide/usage/formatter/unsupported-features) for details, and the [compatibility matrix](/compatibility) for file type support.
 
-## Step 1: Upgrade Prettier to v3.8 (optional)
+### Known divergences
 
-Oxfmt's output is closest to Prettier v3.8. Upgrading first minimizes formatting differences.
+Oxfmt uses Prettier's output as its baseline, but departs from it where Prettier's output changes what the code means, or is inconsistent across similar cases.
+See [Beyond Prettier](/docs/guide/usage/formatter/beyond-prettier) for the reasons, examples, and [all divergences](/docs/guide/usage/formatter/beyond-prettier#all-divergences).
+
+If a difference after migrating is listed there, it is intended and does not need to be reverted.
+Any other difference is treated as a bug, so please [report it](https://github.com/oxc-project/oxc/issues).
+
+## Step 1: Upgrade Prettier to v3.10.1 (optional)
+
+Oxfmt's output is closest to Prettier v3.10.1. Upgrading first minimizes formatting differences.
 
 ## Step 2: Install Oxfmt
 
@@ -102,6 +111,26 @@ Oxfmt uses `.oxfmtrc.json`, `.oxfmtrc.jsonc`, `oxfmt.config.ts`, or `oxfmt.confi
 ```
 
 Run `oxfmt --migrate prettier` to convert your Prettier config automatically.
+
+It reads the Prettier config in the current directory and creates `.oxfmtrc.json`:
+
+- Supported config formats:
+  - `prettier` field in `package.json`, including shareable configs
+  - `.prettierrc` (JSON only), `.prettierrc.json`
+  - JS/TS configs (`.prettierrc.*`, `prettier.config.*`)
+- YAML, JSON5 and TOML configs are not supported. Convert them to JSON or JS first.
+- Only Prettier-compatible options are migrated. Others are skipped with a warning.
+- `overrides` are migrated, and `overrides[].options.parser` becomes [`associations`](./config#associations).
+- `.prettierignore` patterns are migrated to `ignorePatterns`.
+- Options of `prettier-plugin-tailwindcss`, `prettier-plugin-svelte`, `prettier-plugin-astro` and `prettier-plugin-packagejson` are migrated to the built-in equivalents. Other plugins are skipped with a warning.
+- `printWidth` is set to `80` if not specified, to keep Prettier's default.
+  - If `max_line_length` in `.editorconfig` applies instead, it is left unset, since Oxfmt reads that too.
+
+Things to do manually:
+
+- JS/TS configs are evaluated and migrated as static values. Port any logic (e.g. environment branches) to `oxfmt.config.ts`.
+- Nested configs are not searched. Run `oxfmt --migrate prettier` in each directory that has a Prettier config.
+- Review the warnings printed at the end.
 
 ### `prettierrc.js` example
 
@@ -216,7 +245,7 @@ Add the reformatting commit SHA to `.git-blame-ignore-revs` to hide it from `git
 
 ### Replace `.prettierignore` with `"ignorePatterns"`
 
-If you no longer use Prettier, you can optionally move its contents from `.prettierignore` to `"ignorePatterns"` in your Oxfmt config. Note that `.prettierignore` applies globally, while `ignorePatterns` is scoped to the config file it belongs to. In a [nested config](./config#create-a-config-file) setup, this may change which files are ignored. See [Ignore files](/docs/guide/usage/formatter/ignore-files) for more information.
+If you no longer use Prettier, you can optionally move its contents from `.prettierignore` to `"ignorePatterns"` in your Oxfmt config. `oxfmt --migrate prettier` already does this, so you can delete `.prettierignore` afterward. Note that `.prettierignore` applies globally, while `ignorePatterns` is scoped to the config file it belongs to. In a [nested config](./config#create-a-config-file) setup, this may change which files are ignored. See [Ignore files](/docs/guide/usage/formatter/ignore-files) for more information.
 
 ### Update `// prettier-ignore` comments
 

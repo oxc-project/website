@@ -7,6 +7,11 @@ description: Install Oxlint and learn the common workflows.
 
 This page shows the recommended setup for Oxlint and the most common workflows, with copy-paste commands.
 
+::: tip Vite+ users
+Oxlint is bundled with Vite+, so there is no need to install it separately.
+See the [Vite+ docs](https://viteplus.dev/guide/lint) for setup and usage information.
+:::
+
 ## Install
 
 Install `oxlint` as a dev dependency:
@@ -146,7 +151,7 @@ oxlint --init
 
 Then customize `.oxlintrc.json` as needed. See [Configuration](/docs/guide/usage/linter/config).
 
-Alternatively, Oxlint supports a TypeScript config file named `oxlint.config.ts` or `oxlint.config.mts`. See [Configuration](/docs/guide/usage/linter/config#typescript-config) for details.
+Alternatively, Oxlint supports a TypeScript config file named `oxlint.config.ts` or `oxlint.config.mts`. See [Configuration](/docs/guide/usage/linter/config#typescript-config-file-oxlint-config-ts) for details.
 
 Then run Oxlint:
 
@@ -194,7 +199,7 @@ Add ignore patterns from the command line:
 oxlint --ignore-pattern "dist/**" --ignore-pattern "*.min.js"
 ```
 
-Disable `.eslintignore` and CLI ignore options:
+Disable every ignore source, including `.gitignore` and `ignorePatterns`:
 
 ```sh
 oxlint --no-ignore

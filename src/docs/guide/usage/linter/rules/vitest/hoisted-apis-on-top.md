@@ -34,24 +34,25 @@ that these hoisted APIs are not allowed in confusing contexts.
 
 ### Examples
 
-<!-- TODO: Add comments to these example code snippets explaining what their problems are. -->
-
 Examples of **incorrect** code for this rule:
 
 ```js
 if (condition) {
+  // Vitest registers the mock before the condition is evaluated.
   vi.mock("some-module", () => {});
 }
 ```
 
 ```js
 if (condition) {
-  vi.unmock("some-module", () => {});
+  // Vitest removes the mock before the condition is evaluated.
+  vi.unmock("some-module");
 }
 ```
 
 ```js
 if (condition) {
+  // Vitest runs this callback before the condition is evaluated.
   vi.hoisted(() => {});
 }
 ```
@@ -59,6 +60,7 @@ if (condition) {
 ```js
 describe("suite", () => {
   it("test", async () => {
+    // Vitest registers the mock before this test runs, so it can affect other tests in the file.
     vi.mock("some-module", () => {});
 
     const sm = await import("some-module");
@@ -81,7 +83,7 @@ if (condition) {
 ```
 
 ```js
-vi.unmock("some-module", () => {});
+vi.unmock("some-module");
 if (condition) {
 }
 ```

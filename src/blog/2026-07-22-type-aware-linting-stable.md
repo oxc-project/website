@@ -1,11 +1,20 @@
 ---
 title: "Type-Aware Linting Stable"
+date: 2026-07-22
 outline: deep
 authors:
   - cameron
 ---
 
 <AppBlogPostHeader />
+
+<Alert type="info">
+
+Oxlint now also supports `tsrs` as a type-aware linting backend. See the [current setup guide](/docs/guide/usage/linter/type-aware#installation) for how to use it instead of `tsgolint`.
+
+</Alert>
+
+<br>
 
 Today we're releasing [tsgolint](https://github.com/oxc-project/tsgolint) v7, the type-aware linting engine behind Oxlint.
 

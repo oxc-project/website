@@ -1,5 +1,6 @@
 ---
 title: "Language support | Oxfmt"
+description: Languages and file types Oxfmt formats, either natively in Rust or through a bundled Prettier.
 ---
 
 # Language support
@@ -7,7 +8,11 @@ title: "Language support | Oxfmt"
 Oxfmt formats a wide range of file types. Most are handled by Oxfmt's own **native** engine, written in Rust. The rest are delegated to a **bundled Prettier** for languages Oxfmt has not yet reimplemented natively. We are actively porting every language to Rust for maximum performance, so the Prettier-backed list keeps shrinking as native support lands.
 
 :::info
-Native formats run entirely in Rust with no Node.js round-trip, so they are the fastest. Prettier-backed formats ship inside the `oxfmt` package and need no extra setup. Except `.svelte`, which additionally requires the `svelte` package to be installed and the [`svelte`](./config-file-reference) option to be enabled.
+Native formats run entirely in Rust with no Node.js round-trip, so they are the fastest. Prettier-backed formats ship inside the `oxfmt` package and need no extra setup. Except:
+
+- ` ```svelte ` code blocks in `.mdx` require the `svelte` package to be installed and the [`svelte`](./config-file-reference#svelte) option to be enabled.
+- ` ```astro ` code blocks in `.mdx` require the `@astrojs/compiler-rs` package to be installed and the [`astro`](./config-file-reference#astro) option to be enabled.
+
 :::
 
 ## Native
@@ -23,8 +28,19 @@ Formatted directly by Oxfmt, with no Prettier dependency:
 | GraphQL              | `.graphql`, `.gql`, `.graphqls`               |
 | TOML                 | `.toml`                                       |
 | YAML                 | `.yml`, `.yaml`                               |
+| Markdown             | `.md`, `.markdown`                            |
+| HTML                 | `.html`, `.htm`, `.xhtml`, and more           |
+| Vue                  | `.vue`                                        |
+| Angular              | `.component.html`                             |
+| Astro                | `.astro`                                      |
+| Svelte               | `.svelte`                                     |
 
 Detection also covers many well-known config files by name. For example `.babelrc` and `.swcrc` are treated as JSON.
+
+TOML is supported natively, while Prettier needs a plugin for it.
+See [Beyond Prettier](./beyond-prettier#toml).
+
+To format other files as a specific language (e.g. Angular templates named `*.html`), use [`associations`](./config#associations).
 
 ## Prettier-backed
 
@@ -38,24 +54,21 @@ These formats require Node.js and are only available with the `oxfmt` npm packag
 These are being actively ported to Rust. As each native formatter lands, its language moves to the [Native](#native) list above for maximum performance. No change needed on your side.
 :::
 
-| Language   | Extensions                |
-| ---------- | ------------------------- |
-| HTML       | `.html`, `.htm`, `.xhtml` |
-| Angular    | `*.component.html`        |
-| Vue        | `.vue`                    |
-| Svelte     | `.svelte`                 |
-| Markdown   | `.md`, `.markdown`        |
-| MDX        | `.mdx`                    |
-| Handlebars | `.hbs`, `.handlebars`     |
-| MJML       | `.mjml`                   |
+| Language   | Extensions            |
+| ---------- | --------------------- |
+| MDX        | `.mdx`                |
+| Handlebars | `.hbs`, `.handlebars` |
+| MJML       | `.mjml`               |
 
 ## Embedded languages
 
-Oxfmt also formats code embedded inside JS/TS template literals. The same split as above applies: languages in the [Native](#native) list are formatted natively, while those in the [Prettier-backed](#prettier-backed) list go through Prettier. See [Embedded Formatting](./embedded-formatting) for details and examples.
+Oxfmt also formats code embedded inside JS/TS template literals and Markdown code blocks.
 
-For Vue and Svelte files, embedded JS/TS (such as `<script>` blocks) is formatted by native formatter rather than Prettier. Embedded JS/TS in the other Prettier-backed formats (such as `<script>` tags in HTML) is still formatted by Prettier.
+The same split as above applies: languages in the [Native](#native) list are formatted natively, while those in the [Prettier-backed](#prettier-backed) list go through Prettier. See [Embedded Formatting](./embedded-formatting) for details and examples.
+
+Code embedded in Prettier-backed formats (such as a code block in MDX) is formatted by Prettier, even if its language is native.
 
 ## See also
 
-- [Compatibility matrix](/compatibility) — framework- and file-type-level support at a glance
+- [Compatibility matrix](/compatibility): framework and file-type-level support at a glance
 - [Unsupported features](./unsupported-features)

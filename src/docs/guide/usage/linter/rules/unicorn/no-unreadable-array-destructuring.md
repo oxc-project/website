@@ -26,6 +26,7 @@ Disallows destructuring values from an array in ways that are difficult to read.
 
 Destructuring can be very useful, but it can also make some code harder to read.
 This rule prevents ignoring consecutive values (e.g. `let [,,foo] = array`)
+and assigning destructured values to object properties (e.g. `[object.property] = parts`)
 when destructuring from an array.
 
 ### Examples
@@ -35,6 +36,7 @@ Examples of **incorrect** code for this rule:
 ```javascript
 const [, , foo] = parts;
 const [, , ...rest] = parts;
+[object.property] = parts;
 ```
 
 Examples of **correct** code for this rule:
@@ -43,6 +45,8 @@ Examples of **correct** code for this rule:
 const [foo] = parts;
 const foo = parts[3];
 const rest = parts.slice(2);
+const [value] = parts;
+object.property = value;
 
 // One is fine
 const [, foo] = parts;

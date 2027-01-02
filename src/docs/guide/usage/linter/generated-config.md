@@ -276,7 +276,7 @@ Basic usage with a TypeScript plugin and a local plugin path.
 TypeScript plugin files are supported in the following environments:
 
 - Deno and Bun: TypeScript files are supported natively.
-- Node.js >=22.18.0 and Node.js ^20.19.0: TypeScript files are supported natively with built-in
+- Node.js >=22.18.0: TypeScript files are supported natively with built-in
   type-stripping enabled by default.
 
 For older Node.js versions, TypeScript plugins are not supported. Please use JavaScript plugins or upgrade your Node version.
@@ -403,7 +403,7 @@ Note that this requires the `oxlint-tsgolint` package to be installed.
 
 type: `boolean`
 
-Enable experimental type checking (includes TypeScript compiler diagnostics).
+Enable type checking (includes TypeScript compiler diagnostics).
 
 Equivalent to passing `--type-check` on the CLI.
 
@@ -434,9 +434,7 @@ A list of glob patterns to exclude from this override.
 Files matching these patterns are not globally ignored; this override
 simply does not apply to them.
 
-## Example
-
-`[ "*.generated.ts", "fixtures/**" ]`
+Example: `[ "*.generated.ts", "fixtures/**" ]`
 
 A set of glob patterns.
 Patterns are matched against paths relative to the configuration file's directory.
@@ -447,9 +445,7 @@ type: `string[]`
 
 A list of glob patterns to override.
 
-## Example
-
-`[ "*.test.ts", "*.spec.ts" ]`
+Example: `[ "*.test.ts", "*.spec.ts" ]`
 
 A set of glob patterns.
 Patterns are matched against paths relative to the configuration file's directory.
@@ -625,6 +621,7 @@ default: `null`
 
 Jest version — accepts a number (`29`) or a semver string (`"29.1.0"` or `"v29.1.0"`),
 storing only the major version.
+
 ::: warning
 Using this config will override the `no-deprecated-functions` config set.
 :::

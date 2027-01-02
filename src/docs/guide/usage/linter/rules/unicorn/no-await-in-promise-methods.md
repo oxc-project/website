@@ -5,7 +5,7 @@ category: "Correctness"
 version: "0.2.18"
 default: true
 type_aware: false
-fix: "fixable_suggestion"
+fix: "conditional_suggestion"
 upstream: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-await-in-promise-methods.md"
 ---
 
@@ -26,7 +26,7 @@ Disallow using `await` in `Promise` method parameters.
 
 Using `await` on promises passed as arguments to `Promise.all()`,
 `Promise.allSettled()`, `Promise.any()`, or `Promise.race()` is likely a
-mistake.
+mistake and delays starting the other promises concurrently.
 
 ### Examples
 
@@ -35,6 +35,8 @@ Examples of **incorrect** code for this rule:
 ```javascript
 async function foo() {
   Promise.all([await promise, anotherPromise]);
+  Promise.all([(await promise).foo, anotherPromise]);
+  Promise.all([condition ? await promise : fallbackPromise, anotherPromise]);
   Promise.allSettled([await promise, anotherPromise]);
   Promise.any([await promise, anotherPromise]);
   Promise.race([await promise, anotherPromise]);
@@ -46,6 +48,8 @@ Examples of **correct** code for this rule:
 ```javascript
 async function foo() {
   Promise.all([promise, anotherPromise]);
+  Promise.all([promise.then((value) => value.foo), anotherPromise]);
+  Promise.all([condition ? promise : fallbackPromise, anotherPromise]);
   Promise.allSettled([promise, anotherPromise]);
   Promise.any([promise, anotherPromise]);
   Promise.race([promise, anotherPromise]);

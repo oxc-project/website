@@ -1,22 +1,8 @@
 ---
 title: "Rules | Oxlint"
+description: All Oxlint rules, with their plugin, category, default status, and fix availability.
 editLink: false
 ---
-
-<script setup>
-import rules from '@data/rules.json' with { type: 'json' };
-
-const hasFix = (fix) => {
-  if (fix === "none" || fix === "pending") {
-    return false;
-  }
-  return true;
-}
-
-const rulesCount = rules.length;
-const defaultCount = rules.filter((r) => r.default).length;
-const fixableCount = rules.filter((r) => hasFix(r.fix)).length;
-</script>
 
 # Rules
 

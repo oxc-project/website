@@ -13,33 +13,18 @@ export const oxfmtTool: Tool = {
   ],
 };
 
-const prettierPluginsIssue = {
-  title: "Prettier Plugins Support",
-  url: "https://github.com/oxc-project/oxc/issues/15665",
-};
 const gjsGtsIssue = {
   title: ".gjs/.gts File Support",
   url: "https://github.com/oxc-project/oxc/issues/19964",
 };
-const angularHtmlIssue = {
-  title: "Parser option for .html files",
-  url: "https://github.com/oxc-project/oxc/issues/17852",
+const associationsDoc = {
+  title: "associations",
+  url: "/docs/guide/usage/formatter/config#associations",
 };
 
-export const NOTE_ID_PRETTIER_PLUGINS = 3;
 export const NOTE_ID_NO_GJS_GTS = 6;
 export const NOTE_ID_ANGULAR_HTML = 7;
-export const NOTE_ID_NEEDS_SVELTE_COMPILER = 8;
 
-const needsPluginSupport = {
-  noteId: NOTE_ID_PRETTIER_PLUGINS,
-  notes: "Requires Prettier plugin support (not yet available)",
-  sources: [prettierPluginsIssue],
-};
-const needsSvelteCompiler = {
-  noteId: NOTE_ID_NEEDS_SVELTE_COMPILER,
-  notes: "Requires installing `svelte/compiler` separately",
-};
 const noGjsGtsNote = {
   noteId: NOTE_ID_NO_GJS_GTS,
   notes: ".hbs only, no .gjs/.gts template tag support",
@@ -47,8 +32,8 @@ const noGjsGtsNote = {
 };
 const angularHtmlNote = {
   noteId: NOTE_ID_ANGULAR_HTML,
-  notes: ".component.html only, .html requires config override",
-  sources: [angularHtmlIssue],
+  notes: "Other than .component.html, requires `associations` config",
+  sources: [associationsDoc],
 };
 
 export const oxfmtEntries: CompatEntry[] = [
@@ -56,17 +41,12 @@ export const oxfmtEntries: CompatEntry[] = [
   { frameworkId: "typescript", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
   { frameworkId: "react", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
   { frameworkId: "vue", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
-  {
-    frameworkId: "svelte",
-    toolId: "oxfmt",
-    featureId: "format",
-    status: { level: "full", ...needsSvelteCompiler },
-  },
+  { frameworkId: "svelte", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
   {
     frameworkId: "angular",
     toolId: "oxfmt",
     featureId: "format",
-    status: { level: "partial", ...angularHtmlNote },
+    status: { level: "full", ...angularHtmlNote },
   },
   { frameworkId: "solid", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
   { frameworkId: "qwik", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
@@ -87,19 +67,9 @@ export const oxfmtEntries: CompatEntry[] = [
   },
   { frameworkId: "nextjs", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
   { frameworkId: "nuxt", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
-  {
-    frameworkId: "astro",
-    toolId: "oxfmt",
-    featureId: "format",
-    status: { level: "none", ...needsPluginSupport },
-  },
+  { frameworkId: "astro", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
   { frameworkId: "remix", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
-  {
-    frameworkId: "sveltekit",
-    toolId: "oxfmt",
-    featureId: "format",
-    status: { level: "full", ...needsSvelteCompiler },
-  },
+  { frameworkId: "sveltekit", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
   {
     frameworkId: "solidstart",
     toolId: "oxfmt",
@@ -122,7 +92,7 @@ export const oxfmtEntries: CompatEntry[] = [
     frameworkId: "analogjs",
     toolId: "oxfmt",
     featureId: "format",
-    status: { level: "partial", ...angularHtmlNote },
+    status: { level: "full", ...angularHtmlNote },
   },
   { frameworkId: "css", toolId: "oxfmt", featureId: "format", status: { level: "full" } },
   { frameworkId: "scss", toolId: "oxfmt", featureId: "format", status: { level: "full" } },

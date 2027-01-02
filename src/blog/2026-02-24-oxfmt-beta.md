@@ -1,5 +1,6 @@
 ---
 title: "Oxfmt Beta"
+date: 2026-02-24
 outline: deep
 authors:
   - boshen

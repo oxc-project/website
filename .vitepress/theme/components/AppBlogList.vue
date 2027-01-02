@@ -1,41 +1,6 @@
 <script setup lang="ts">
-import { onMounted, ref, watchEffect } from "vue";
-import { useData } from "vitepress";
-import blogSidebar from "../../sidebar.blog.json";
-
-interface BlogPost {
-  text: string;
-  link: string;
-  date: Date | null;
-}
-
-const { lang } = useData();
-const posts = ref<BlogPost[]>([]);
-
-// Parse date from filename (e.g., /blog/2025-12-08-type-aware-alpha)
-function parseDateFromLink(link: string): Date | null {
-  const match = link.match(/\/blog\/(\d{4}-\d{2}-\d{2})-/);
-  if (match) {
-    return new Date(match[1]);
-  }
-  return null;
-}
-
-// Format dates on mounted to avoid hydration mismatch
-onMounted(() => {
-  watchEffect(() => {
-    posts.value = blogSidebar.map((post) => ({
-      text: post.text,
-      link: post.link,
-      date: parseDateFromLink(post.link),
-    }));
-  });
-});
-
-function formatDate(date: Date | null): string {
-  if (!date) return "";
-  return new Intl.DateTimeFormat(lang.value, { dateStyle: "long" }).format(date);
-}
+import { data as posts } from "../posts.data";
+import BlogPostDate from "./BlogPostDate.vue";
 </script>
 
 <template>
@@ -43,9 +8,7 @@ function formatDate(date: Date | null): string {
     <h1>The Oxc Blog</h1>
     <ul class="posts">
       <li v-for="post in posts" :key="post.link" class="post">
-        <time v-if="post.date" :datetime="post.date.toISOString()" class="post-date">
-          {{ formatDate(post.date) }}
-        </time>
+        <BlogPostDate :date="post.date" class="post-date" />
         <a :href="post.link" class="post-title">{{ post.text }}</a>
       </li>
     </ul>

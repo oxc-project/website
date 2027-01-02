@@ -5,7 +5,7 @@ category: "Pedantic"
 version: "0.0.21"
 default: false
 type_aware: false
-fix: "fixable_fix"
+fix: "conditional_fix"
 upstream: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-prototype-methods.md"
 ---
 
@@ -24,7 +24,7 @@ This rule prefers borrowing methods from the prototype instead of the instance.
 
 ### Why is this bad?
 
-“Borrowing” a method from an instance of `Array` or `Object` is less clear than getting it from the corresponding prototype.
+“Borrowing” a method from an instance of `Array`, `Object`, or the global object is less clear than getting it from the corresponding prototype.
 
 ### Examples
 
@@ -33,6 +33,7 @@ Examples of **incorrect** code for this rule:
 ```javascript
 const array = [].slice.apply(bar);
 const type = {}.toString.call(foo);
+const globalType = globalThis.toString.call(foo);
 Reflect.apply([].forEach, arrayLike, [callback]);
 ```
 

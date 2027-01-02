@@ -5,7 +5,7 @@ category: "Style"
 version: "1.59.0"
 default: false
 type_aware: false
-fix: "fixable_fix"
+fix: "conditional_fix"
 upstream: "https://eslint.org/docs/latest/rules/object-shorthand"
 ---
 

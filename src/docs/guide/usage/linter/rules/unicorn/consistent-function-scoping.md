@@ -41,7 +41,9 @@ export function doFoo(foo) {
   }
   return doBar;
 }
+```
 
+```js
 function doFoo(foo) {
   const doBar = (bar) => {
     return bar === "bar";
@@ -59,7 +61,9 @@ function doBar(bar) {
 export function doFoo(foo) {
   return doBar;
 }
+```
 
+```js
 export function doFoo(foo) {
   function doBar(bar) {
     return bar === "bar" && foo.doBar(bar);

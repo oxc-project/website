@@ -23,6 +23,7 @@ export const enConfig = defineLocaleConfig("root", {
           { text: "Minifier", link: "/docs/guide/usage/minifier" },
           { text: "Resolver", link: "/docs/guide/usage/resolver" },
           { text: "TypeScript Runner", link: "/docs/guide/usage/oxc-node" },
+          { text: "Type Checker", link: "/docs/guide/usage/typechecker" },
         ],
       },
       { text: "Contribute", link: "/docs/contribute/introduction" },
@@ -167,6 +168,10 @@ export const enConfig = defineLocaleConfig("root", {
                   text: "Embedded formatting",
                   link: "/docs/guide/usage/formatter/embedded-formatting",
                 },
+                {
+                  text: "Beyond Prettier",
+                  link: "/docs/guide/usage/formatter/beyond-prettier",
+                },
               ],
             },
             {
@@ -265,8 +270,8 @@ export const enConfig = defineLocaleConfig("root", {
               link: "/docs/guide/usage/minifier/mangling",
             },
             {
-              text: "Whitespace Stripping",
-              link: "/docs/guide/usage/minifier/whitespace-stripping",
+              text: "Code Generation",
+              link: "/docs/guide/usage/minifier/codegen",
             },
             {
               text: "FAQ",
@@ -285,6 +290,12 @@ export const enConfig = defineLocaleConfig("root", {
           collapsed: true,
           link: "/docs/guide/usage/oxc-node",
           items: [{ text: "Overview", link: "/docs/guide/usage/oxc-node" }],
+        },
+        {
+          text: "Type Checker",
+          collapsed: true,
+          link: "/docs/guide/usage/typechecker",
+          items: [{ text: "Overview", link: "/docs/guide/usage/typechecker" }],
         },
         {
           text: "Resources",

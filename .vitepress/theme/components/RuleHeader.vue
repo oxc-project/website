@@ -2,7 +2,7 @@
 import { useData } from "vitepress";
 import Alert from "./Alert.vue";
 import { computed } from "vue";
-import fixEmoji from "./utils/fixEmoji";
+import fixEmoji, { fixMessage } from "./utils/fixEmoji";
 
 const { frontmatter } = useData();
 const rule = frontmatter.value.rule;
@@ -19,48 +19,6 @@ const defaultMessage = typeAware
   : "This rule is turned on by default.";
 
 const emoji = computed(() => fixEmoji(fix));
-
-const fixMessage = computed(() => {
-  const f = fix ?? "none";
-
-  if (f === "none") {
-    return "No auto-fix is available for this rule.";
-  }
-  if (f === "pending") {
-    return "An auto-fix is planned for this rule, but not implemented at this time.";
-  }
-
-  // Parse tokens after the prefix (e.g., "fixable_dangerous_fix_or_suggestion")
-  const tokens = f.split("_");
-  const prefix = tokens[0];
-  const rest = tokens.slice(1);
-  const isConditional = prefix === "conditional";
-  const hasFix = rest.includes("fix");
-  const hasSuggestion = rest.includes("suggestion");
-  const isDangerous = rest.includes("dangerous");
-
-  // Determine the noun per Rust logic
-  let noun = "auto-fix is available for this rule";
-  if (hasFix && hasSuggestion) {
-    noun = "auto-fix and a suggestion are available for this rule";
-  } else if (hasFix) {
-    noun = "auto-fix is available for this rule";
-  } else if (hasSuggestion) {
-    noun = "suggestion is available for this rule";
-  }
-
-  let message = isDangerous ? `dangerous ${noun}` : noun;
-
-  // Article selection
-  const first = message.trim().charAt(0).toLowerCase();
-  const article = ["a", "e", "i", "o", "u"].includes(first) ? "An" : "A";
-
-  if (isConditional) {
-    message += " for some violations";
-  }
-
-  return `${article} ${message}.`;
-});
 </script>
 
 <template>
@@ -85,7 +43,7 @@ const fixMessage = computed(() => {
       </Alert>
 
       <Alert v-if="hasFixMessage" class="fix" type="info">
-        <span class="emoji">{{ emoji }}</span> {{ fixMessage }}
+        <span class="emoji">{{ emoji }}</span> {{ fixMessage(fix) }}
       </Alert>
     </div>
   </div>

@@ -92,6 +92,77 @@ Oxc supports lowering the syntaxes below. Note that RegExp related transformatio
 - RegExp sticky flag (`/foo/y`)
 - RegExp unicode flag (`/foo/u`)
 
+## Decorators
+
+Oxc lowers standard decorators ([the TC39 proposal](https://github.com/tc39/proposal-decorators)) and auto-accessors.
+
+Oxc follows the current decorators proposal. It includes fixes for known issues recorded in the [proposal repository](https://github.com/tc39/proposal-decorators/issues). Other differences are tracked in [#30265](https://github.com/oxc-project/oxc/issues/30265).
+
+### When decorators are lowered
+
+Oxc keeps standard decorators when the target is `esnext` or no target is set. It lowers them for a concrete target such as `es2022` or `chrome100`.
+
+With a concrete target, Oxc lowers the decorator and, in the default runtime helper mode, imports the helpers it needs from `@oxc-project/runtime`:
+
+```js
+// Input
+function logged(value, context) {
+  console.log(context.name);
+  return value;
+}
+
+@logged
+class Example {}
+```
+
+```js
+// Options
+{
+  target: "es2022",
+  sourceType: "module",
+}
+```
+
+```js
+// Output
+import _decoratorStart from "@oxc-project/runtime/helpers/decoratorStart";
+import _decorateElement from "@oxc-project/runtime/helpers/decorateElement";
+import _runInitializers from "@oxc-project/runtime/helpers/runInitializers";
+
+var _Example_decorators;
+let _init;
+
+function logged(value, context) {
+  console.log(context.name);
+  return value;
+}
+
+_Example_decorators = [[void 0, logged]];
+class Example {}
+
+_init = _decoratorStart(null);
+Example = _decorateElement(_init, 0, "Example", _Example_decorators, Example);
+_runInitializers(_init, 1, Example);
+```
+
+Use `decorator.lower` to override the target:
+
+```js
+// Lower decorators even with an esnext target.
+await transform("lib.js", sourceCode, {
+  target: "esnext",
+  decorator: { lower: true },
+});
+
+// Keep decorators even with an es2022 target.
+await transform("lib.js", sourceCode, {
+  target: "es2022",
+  decorator: { lower: false },
+});
+```
+
+`decorator.legacy: true` switches to [TypeScript's experimental decorators](./typescript#decorators) and takes precedence over `decorator.lower`. Legacy decorators are always lowered, so `decorator.lower` has no effect in legacy mode. Decorators on parameters are an error outside legacy mode, as in TypeScript.
+
 ## Warnings
 
 Oxc transformer emits warnings for the syntaxes below if the target runtime does not support them.
@@ -161,8 +232,6 @@ See [the TypeScript page](./typescript#useDefineForClassFields) for more informa
 
 The following syntaxes are not lowered by Oxc transformer.
 
-- ESNext
-  - Decorators (tracked at [#9170](https://github.com/oxc-project/oxc/issues/9170)) (Note that [experimental decorators in TypeScript are supported](./typescript#decorators))
 - ES2025
   - RegExp Modifiers (tracked at [#11826](https://github.com/oxc-project/oxc/issues/11826))
   - Duplicate named capture groups (tracked at [#11827](https://github.com/oxc-project/oxc/issues/11827))

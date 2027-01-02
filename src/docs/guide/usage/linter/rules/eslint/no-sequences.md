@@ -31,11 +31,11 @@ obscures side effects, and its use is often an accident.
 ### Examples
 
 Examples of **incorrect** code for this rule:
-
+<!-- oxfmt-ignore-start -->
 ```javascript
-((foo = doSomething()), val);
+foo = doSomething(), val;
 
-(0, eval("doSomething();"));
+0, eval("doSomething();");
 
 // Arrow function body needs double parentheses
 const fn = () => (doSomething(), val);
@@ -45,7 +45,6 @@ foo = (doSomething(), val);
 ```
 
 Examples of **correct** code for this rule:
-
 ```javascript
 foo = (doSomething(), val);
 
@@ -57,8 +56,9 @@ do {} while ((doSomething(), !!test));
 for (i = 0, j = 10; i < j; i++, j--) {}
 
 // Arrow function body needs double parentheses
-const fn = () => (doSomething(), val);
+const fn = () => ((doSomething(), val));
 ```
+<!-- oxfmt-ignore-end -->
 
 ## Configuration
 

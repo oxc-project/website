@@ -1,5 +1,6 @@
 ---
 title: "Versioning policy | Oxlint"
+description: What Oxlint treats as a breaking change, and how to upgrade safely.
 editLink: false
 ---
 

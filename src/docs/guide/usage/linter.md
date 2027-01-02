@@ -1,5 +1,6 @@
 ---
 title: Oxlint
+description: A high-performance linter for JavaScript and TypeScript, with ESLint-compatible rules and plugins, type-aware linting, and fast CI runs.
 outline: deep
 badges:
   - src: https://img.shields.io/npm/dw/oxlint
@@ -57,9 +58,9 @@ This breadth makes migration straightforward without sacrificing rule coverage. 
 
 ## Type-aware linting
 
-Oxlint leverages the native Go port of the TypeScript compiler ([tsgo](https://github.com/microsoft/typescript-go) aka TypeScript 7), providing full TypeScript compatibility and the same type system behavior you expect from TypeScript itself.
+Oxlint supports two backends for type-aware linting. `tsgolint` uses the [Go implementation of TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/), and [`tsrs`](/docs/guide/usage/typechecker) uses a Rust port based on TypeScript 7.1. Read more about the Rust port in [VoidZero’s introduction to tsrs](https://voidzero.dev/posts/whats-new-oct-2026).
 
-This enables mission critical checks that require types, such as detecting floating promises.
+Both backends use TypeScript’s type system to run checks such as detecting floating promises.
 
 In contrast, [Biome’s approach](https://biomejs.dev/blog/biome-v2) is to implement its own type inference instead of relying on the TypeScript compiler, and they note coverage is still improving.
 
@@ -153,7 +154,8 @@ See the [compatibility matrix](/compatibility) for detailed framework support.
 Oxlint is used in production by popular projects such as:
 
 - [elastic/kibana](https://github.com/elastic/kibana)
-- [getsentry/sentry-javascript](https://github.com/getsentry/sentry-javascript)
+- [getsentry/sentry](https://github.com/getsentry/sentry)
+- [electron/electron](https://github.com/electron/electron)
 - [renovatebot/renovate](https://github.com/renovatebot/renovate)
 - [preactjs/preact](https://github.com/preactjs/preact)
 - [date-fns/date-fns](https://github.com/date-fns/date-fns)

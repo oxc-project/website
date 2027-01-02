@@ -5,7 +5,7 @@ category: "Pedantic"
 version: "0.0.3"
 default: false
 type_aware: false
-fix: "fixable_fix"
+fix: "conditional_safe_fix_or_suggestion"
 upstream: "https://eslint.org/docs/latest/rules/no-array-constructor"
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "JS Plugins | Oxlint"
+description: Use ESLint-compatible plugins written in JS, from npm or your own, with Oxlint.
 outline: deep
 ---
 

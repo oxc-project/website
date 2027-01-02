@@ -36,7 +36,7 @@ by Prateek Surana.
 Examples of **incorrect** code for this rule:
 
 ```javascript
-arr.reduce((acc, x) => ({ ...acc, [x]: fn(x) }), {});
+arr.reduce((acc, x) => [...acc, fn(x)], []);
 Object.keys(obj).reduce((acc, el) => ({ ...acc, [el]: fn(el) }), {});
 
 let foo = [];
@@ -52,9 +52,13 @@ function fn(x) {
   // ...
 }
 
-arr.reduce((acc, x) => acc.push(fn(x)), []);
+arr.reduce((acc, x) => {
+  acc.push(fn(x));
+  return acc;
+}, []);
 Object.keys(obj).reduce((acc, el) => {
   acc[el] = fn(el);
+  return acc;
 }, {});
 // spreading non-accumulators should be avoided if possible, but is not
 // banned by this rule

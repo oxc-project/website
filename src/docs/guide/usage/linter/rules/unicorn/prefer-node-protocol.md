@@ -32,12 +32,14 @@ Examples of **incorrect** code for this rule:
 
 ```javascript
 import fs from "fs";
+const fsPromises = process.getBuiltinModule("fs/promises");
 ```
 
 Examples of **correct** code for this rule:
 
 ```javascript
 import fs from "node:fs";
+const fsPromises = process.getBuiltinModule("node:fs/promises");
 ```
 
 ## How to use

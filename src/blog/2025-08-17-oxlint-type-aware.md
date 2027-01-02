@@ -1,5 +1,6 @@
 ---
 title: Oxlint Type-Aware Preview
+date: 2025-08-17
 outline: deep
 authors:
   - boshen
@@ -12,7 +13,7 @@ authors:
 
 <Alert type="info">
 
-**This post announces the technical preview of type-aware linting.** For the latest alpha release with improved stability, configurability, and rule coverage, see the [Type-Aware Linting Alpha announcement](/blog/2025-12-08-type-aware-alpha).
+**This post announces the technical preview of type-aware linting.** See the [current setup guide](/docs/guide/usage/linter/type-aware#installation) for how to use `tsrs` instead of `tsgolint`.
 
 </Alert>
 
